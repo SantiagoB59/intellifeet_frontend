@@ -50,12 +50,14 @@
       <span class="metric-label">Rendimiento promedio</span>
       <strong>
         {{
-          m.resumen.rendimiento_promedio !== null
+          m.resumen.rendimiento_promedio != null
             ? (m.resumen.rendimiento_promedio | number:'1.2-2')
             : '—'
         }}
       </strong>
-      <small>km u horas por galón</small>
+      <small>
+        {{ m.resumen.unidad_rendimiento === 'KM' ? 'km/gal' : 'h/gal' }}
+      </small>
     </div>
 
     <div class="metric-card">
