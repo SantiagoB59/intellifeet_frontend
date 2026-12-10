@@ -564,14 +564,6 @@ export class MantenimientoPlanComponent implements OnInit {
 
   eliminar(plan: PlanVehiculo): void {
 
-    const confirmado = window.confirm(
-      `¿Eliminar el plan "${plan.nombre}" de este ${this.tipo === 'vehiculo' ? 'vehículo' : 'equipo'}?\n\nEl histórico de mantenimientos se conservará.`
-    );
-
-    if (!confirmado) {
-      return;
-    }
-
     const peticion = this.tipo === 'maquinaria'
       ? this.service.eliminarPlanMaquinaria(plan.id)
       : this.service.eliminarPlan(plan.id);

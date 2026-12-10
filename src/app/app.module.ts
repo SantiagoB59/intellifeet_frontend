@@ -7,6 +7,8 @@ import { HeaderComponent } from './shared/header/header.component';
 import { FooterComponent } from './shared/footer/footer.component';
 import { SharedModule } from './shared/shared.module';
 import { ToastContainerComponent } from './shared/toast/toast-container.component';
+import { ConfirmationDialogComponent } from './shared/confirmation/confirmation-dialog.component';
+import { ConfirmationInterceptor } from './shared/confirmation/confirmation.interceptor';
 import { ReactiveFormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { HttpClientModule } from '@angular/common/http';
@@ -21,6 +23,7 @@ registerLocaleData(localeEs);
   declarations: [
     AppComponent,
     ToastContainerComponent,
+    ConfirmationDialogComponent,
   ],
   imports: [
     BrowserModule,
@@ -32,6 +35,11 @@ registerLocaleData(localeEs);
     {
       provide: HTTP_INTERCEPTORS,
       useClass: AuthInterceptor,
+      multi: true
+    },
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: ConfirmationInterceptor,
       multi: true
     }
   ],
