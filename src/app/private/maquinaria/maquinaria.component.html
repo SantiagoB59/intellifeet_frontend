@@ -140,7 +140,7 @@
             </tr>
 
             <!-- MAQUINARIA -->
-            <tr *ngFor="let m of maquinaria" class="table-row">
+            <tr *ngFor="let m of maquinaria | paginate: paginaMaquinaria:pageSizeMaquinaria" class="table-row">
 
               <!-- ==================================================
                CÓDIGO
@@ -243,6 +243,14 @@
         </table>
 
       </div>
+
+      <app-pagination
+        [total]="maquinaria.length"
+        [page]="paginaMaquinaria"
+        [pageSize]="pageSizeMaquinaria"
+        (pageChange)="paginaMaquinaria = $event"
+        (pageSizeChange)="pageSizeMaquinaria = $event; paginaMaquinaria = 1">
+      </app-pagination>
 
     </div>
   </section>

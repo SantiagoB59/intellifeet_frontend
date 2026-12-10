@@ -84,8 +84,12 @@ export class MaquinariaComponent implements OnInit {
   // =========================
   // DATA
   // =========================
+  paginaMaquinaria = 1;
+  pageSizeMaquinaria = 10;
+
   cargarDatos(): void {
 
+    this.paginaMaquinaria = 1;
     this.loading = true;
     this.error = '';
 

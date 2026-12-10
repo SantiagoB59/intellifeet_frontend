@@ -173,7 +173,7 @@
 
                         <!-- FILAS -->
 
-                        <tr *ngFor="let v of vehiculos; let i=index; trackBy: trackByPlaca" class="table-row" [ngClass]="{
+                        <tr *ngFor="let v of vehiculos | paginate: paginaVehiculos:pageSizeVehiculos; let i=index; trackBy: trackByPlaca" class="table-row" [ngClass]="{
             'bg-white': i%2==0,
             'bg-gray-50': i%2!=0
           }">
@@ -320,6 +320,14 @@
                 </table>
 
             </div>
+
+            <app-pagination
+                [total]="vehiculos.length"
+                [page]="paginaVehiculos"
+                [pageSize]="pageSizeVehiculos"
+                (pageChange)="paginaVehiculos = $event"
+                (pageSizeChange)="pageSizeVehiculos = $event; paginaVehiculos = 1">
+            </app-pagination>
 
         </div>
     </section>

@@ -107,8 +107,12 @@ export class VehiculosComponent implements OnInit {
   // ================================
   // DATA
   // ================================
+  paginaVehiculos = 1;
+  pageSizeVehiculos = 10;
+
   cargarDatos(): void {
     //this.loading = true;
+    this.paginaVehiculos = 1;
     this.error = '';
 
     this.svc.getStats().subscribe(s => this.stats = s);

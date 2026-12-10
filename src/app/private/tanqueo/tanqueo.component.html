@@ -408,7 +408,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let tanqueo of tanqueosFiltrados">
+          <tr *ngFor="let tanqueo of tanqueosFiltrados | paginate: paginaTanqueos:pageSizeTanqueos">
 
             <td>{{ tanqueo.fecha | date:'dd/MM/yyyy' }}</td>
 
@@ -502,6 +502,15 @@
         </tbody>
       </table>
     </div>
+
+    <app-pagination
+      [total]="tanqueosFiltrados.length"
+      [page]="paginaTanqueos"
+      [pageSize]="pageSizeTanqueos"
+      (pageChange)="paginaTanqueos = $event"
+      (pageSizeChange)="pageSizeTanqueos = $event; paginaTanqueos = 1">
+    </app-pagination>
+
   </section>
 
   <!-- RENDIMIENTO POR ACTIVO -->
