@@ -583,6 +583,42 @@ export class VehiculosComponent implements OnInit {
   // ================================
   // ELIMINAR
   // ================================
+  alternarSistema(vehiculo: Vehiculo): void {
+    const habilitado = vehiculo.sistema_activo === false;
+
+    this.svc.cambiarSistema(vehiculo.placa, habilitado)
+      .subscribe({
+        next: () => {
+          Swal.fire({
+            icon: 'success',
+            title: habilitado
+              ? 'Sistema reactivado'
+              : 'Sistema congelado',
+            text: habilitado
+              ? 'El vehículo volverá a generar alertas y seguimiento.'
+              : 'No se generarán alertas ni seguimiento de kilometraje para este vehículo.',
+            timer: 2200,
+            showConfirmButton: false
+          });
+
+          this.cargarDatos();
+        },
+        error: (err) => {
+          if (err?.error?.cancelado) {
+            return;
+          }
+
+          Swal.fire({
+            icon: 'error',
+            title: 'No fue posible actualizar el sistema',
+            text:
+              err?.error?.error ||
+              'Intente nuevamente.'
+          });
+        }
+      });
+  }
+
   confirmarEliminar(placa: string): void {
     this.placaParaEliminar = placa;
     this.showConfirm = true;

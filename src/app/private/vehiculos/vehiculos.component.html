@@ -267,6 +267,12 @@
 
                                 </span>
 
+                                <span
+                                    *ngIf="v.sistema_activo === false"
+                                    class="badge badge-congelado">
+                                    CONGELADO
+                                </span>
+
                             </td>
 
                             <!-- GPS -->
@@ -293,21 +299,46 @@
 
                             <td class="actions">
 
-                                <button class="action-btn action-btn--view" (click)="abrirVer(v)">
+                                <button
+                                    class="action-btn action-btn--view"
+                                    title="Ver vehículo"
+                                    aria-label="Ver vehículo"
+                                    (click)="abrirVer(v)">
 
                                     <i class="fas fa-eye"></i>
 
                                 </button>
 
-                                <button class="action-btn action-btn--edit" (click)="abrirEditar(v)">
+                                <button
+                                    class="action-btn action-btn--edit"
+                                    title="Editar vehículo"
+                                    aria-label="Editar vehículo"
+                                    (click)="abrirEditar(v)">
 
                                     <i class="fas fa-edit"></i>
 
                                 </button>
 
-                                <button class="action-btn action-btn--delete" (click)="confirmarEliminar(v.placa)">
+                                <button
+                                    class="action-btn action-btn--delete"
+                                    title="Eliminar vehículo"
+                                    aria-label="Eliminar vehículo"
+                                    (click)="confirmarEliminar(v.placa)">
 
                                     <i class="fas fa-trash-alt"></i>
+
+                                </button>
+
+                                <button
+                                    class="action-btn"
+                                    [ngClass]="v.sistema_activo === false ? 'action-btn--unfreeze' : 'action-btn--freeze'"
+                                    [title]="v.sistema_activo === false ? 'Reactivar sistema' : 'Congelar sistema'"
+                                    [attr.aria-label]="v.sistema_activo === false ? 'Reactivar sistema' : 'Congelar sistema'"
+                                    (click)="alternarSistema(v)">
+
+                                    <i
+                                        class="fas"
+                                        [ngClass]="v.sistema_activo === false ? 'fa-play-circle' : 'fa-snowflake'"></i>
 
                                 </button>
 

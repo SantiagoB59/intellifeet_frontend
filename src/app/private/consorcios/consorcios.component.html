@@ -222,18 +222,20 @@
                   <button
                     type="button"
                     class="btn-row btn-row--editar"
+                    title="Editar consorcio"
+                    aria-label="Editar consorcio"
                     (click)="abrirEditar(consorcio)">
                     <i class="fas fa-pen"></i>
-                    Editar
                   </button>
 
                   <button
                     type="button"
                     class="btn-row btn-row--eliminar"
                     *ngIf="consorcio.activo !== false"
+                    title="Desactivar consorcio"
+                    aria-label="Desactivar consorcio"
                     (click)="eliminar(consorcio)">
                     <i class="fas fa-trash"></i>
-                    Desactivar
                   </button>
 
                 </div>
