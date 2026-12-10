@@ -292,7 +292,48 @@
 
             <td>
 
-              <ng-container *ngIf="!esCorrectivo(p); else noAplica">
+              <ng-container *ngIf="esCorrectivo(p); else actualNormal">
+
+                <ng-container *ngIf="tipo === 'maquinaria'">
+
+                  <strong>
+                    {{
+                      p.ultima_horas !== null && p.ultima_horas !== undefined
+                        ? (p.ultima_horas | number:'1.1-1')
+                        : '—'
+                    }}
+                  </strong>
+
+                  <span class="unit">
+                    horas
+                  </span>
+
+                </ng-container>
+
+
+                <ng-container *ngIf="tipo !== 'maquinaria'">
+
+                  <strong>
+                    {{
+                      p.ultimo_km !== null && p.ultimo_km !== undefined
+                        ? (p.ultimo_km | number:'1.0-0')
+                        : '—'
+                    }}
+                  </strong>
+
+                  <span class="unit">
+                    km
+                  </span>
+
+                </ng-container>
+
+                <small *ngIf="p.ultima_fecha">
+                  Realizado: {{ p.ultima_fecha | date:'dd/MM/yyyy' }}
+                </small>
+
+              </ng-container>
+
+              <ng-template #actualNormal>
 
                 <ng-container *ngIf="p.tipo_control === 'KM'">
 
@@ -328,7 +369,7 @@
 
                 </ng-container>
 
-              </ng-container>
+              </ng-template>
 
             </td>
 
@@ -621,10 +662,55 @@
 
 
       <!-- ================================================= -->
+      <!-- DATOS DE REALIZACIÓN - CORRECTIVO                 -->
+      <!-- ================================================= -->
+
+      <div class="form-group" *ngIf="esPlanCorrectivo">
+
+        <label>
+          {{
+            tipo === 'maquinaria'
+              ? 'Horómetro al realizarse'
+              : 'Kilometraje al realizarse'
+          }}
+        </label>
+
+        <input
+          type="number"
+          min="0"
+          step="0.1"
+          placeholder="Lectura del activo cuando se realizó"
+          [(ngModel)]="lecturaRealizada"
+          class="form-input" />
+
+        <small class="form-help">
+          Se guarda para trazabilidad del mantenimiento correctivo.
+        </small>
+
+      </div>
+
+
+      <div class="form-group" *ngIf="esPlanCorrectivo">
+
+        <label>Fecha de realización</label>
+
+        <input
+          type="date"
+          [(ngModel)]="fechaRealizado"
+          class="form-input" />
+
+        <small class="form-help">
+          Fecha en la que se realizó el mantenimiento correctivo.
+        </small>
+
+      </div>
+
+
+      <!-- ================================================= -->
       <!-- TIPO DE CONTROL -->
       <!-- ================================================= -->
 
-      <div class="form-group">
+      <div class="form-group" *ngIf="!esPlanCorrectivo">
 
         <label>
           Tipo de control
@@ -701,7 +787,7 @@
       <!-- FRECUENCIA -->
       <!-- ================================================= -->
 
-      <div class="form-group">
+      <div class="form-group" *ngIf="!esPlanCorrectivo">
 
         <label>
           ¿Cada cuánto debe realizarse?
@@ -757,7 +843,7 @@
       <!-- ALERTA -->
       <!-- ================================================= -->
 
-      <div class="form-group">
+      <div class="form-group" *ngIf="!esPlanCorrectivo">
 
         <label>
           ¿Cuándo desea recibir alerta?

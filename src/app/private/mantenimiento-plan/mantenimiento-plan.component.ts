@@ -98,6 +98,10 @@ export class MantenimientoPlanComponent implements OnInit {
 
   alerta_valor = 0;
 
+  lecturaRealizada: number | null = null;
+
+  fechaRealizado = '';
+
   notas = '';
 
   constructor(
@@ -559,6 +563,14 @@ export class MantenimientoPlanComponent implements OnInit {
         (plan as any).alerta_valor || 0;
     }
 
+    this.lecturaRealizada = this.tipo === 'maquinaria'
+      ? ((plan as any).ultima_horas ?? null)
+      : ((plan as any).ultimo_km ?? null);
+
+    this.fechaRealizado = (
+      (plan as any).ultima_fecha || ''
+    ).slice(0, 10) || this.fechaHoy();
+
     this.showModal = true;
   }
 
@@ -592,6 +604,31 @@ export class MantenimientoPlanComponent implements OnInit {
   }
 
   // =========================================================
+  // PLAN SELECCIONADO ES CORRECTIVO
+  // =========================================================
+
+  get esPlanCorrectivo(): boolean {
+    const plan = this.planItems.find(
+      (p) => p.id == this.plan_item_id
+    );
+
+    const tipo = String(
+      plan?.tipo_mantenimiento || ''
+    ).trim().toUpperCase();
+
+    return tipo === 'CORRECTIVO' || tipo === 'CR';
+  }
+
+  private fechaHoy(): string {
+    const hoy = new Date();
+    const year = hoy.getFullYear();
+    const month = String(hoy.getMonth() + 1).padStart(2, '0');
+    const day = String(hoy.getDate()).padStart(2, '0');
+
+    return `${year}-${month}-${day}`;
+  }
+
+  // =========================================================
   // RESET FORM
   // =========================================================
 
@@ -607,6 +644,10 @@ export class MantenimientoPlanComponent implements OnInit {
     this.frecuencia_valor = 0;
 
     this.alerta_valor = 0;
+
+    this.lecturaRealizada = null;
+
+    this.fechaRealizado = '';
 
     this.notas = '';
   }
@@ -627,6 +668,11 @@ export class MantenimientoPlanComponent implements OnInit {
 
       this.alerta_valor = 0;
 
+      return;
+    }
+
+    if (this.esPlanCorrectivo) {
+      this.aplicarCorrectivo();
       return;
     }
 
@@ -657,6 +703,21 @@ export class MantenimientoPlanComponent implements OnInit {
 
     this.alerta_valor =
       plan.alerta_valor || 0;
+  }
+
+  private aplicarCorrectivo(): void {
+    if (!this.esPlanCorrectivo) {
+      return;
+    }
+
+    this.frecuencia_valor = 0;
+    this.alerta_valor = 0;
+
+    this.lecturaRealizada = this.tipo === 'maquinaria'
+      ? (this.maquinaria?.horometro_actual ?? null)
+      : (this.vehiculo?.km_actual ?? null);
+
+    this.fechaRealizado = this.fechaHoy();
   }
 
   // =========================================================
@@ -690,10 +751,24 @@ export class MantenimientoPlanComponent implements OnInit {
           this.tipo_control,
 
         frecuencia_valor:
-          this.frecuencia_valor,
+          this.esPlanCorrectivo
+            ? null
+            : this.frecuencia_valor,
 
         alerta_valor:
-          this.alerta_valor
+          this.esPlanCorrectivo
+            ? null
+            : this.alerta_valor,
+
+        kilometraje_realizado:
+          this.esPlanCorrectivo
+            ? this.lecturaRealizada
+            : undefined,
+
+        fecha_realizado:
+          this.esPlanCorrectivo
+            ? this.fechaRealizado
+            : undefined
       };
 
       console.log(
@@ -748,10 +823,24 @@ export class MantenimientoPlanComponent implements OnInit {
           this.plan_item_id,
 
         frecuencia_horas:
-          this.frecuencia_valor,
+          this.esPlanCorrectivo
+            ? null
+            : this.frecuencia_valor,
 
         alerta_horas:
-          this.alerta_valor
+          this.esPlanCorrectivo
+            ? null
+            : this.alerta_valor,
+
+        horometro_realizado:
+          this.esPlanCorrectivo
+            ? this.lecturaRealizada
+            : undefined,
+
+        fecha_realizado:
+          this.esPlanCorrectivo
+            ? this.fechaRealizado
+            : undefined
       };
 
       console.log(
