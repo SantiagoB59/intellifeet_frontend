@@ -37,6 +37,7 @@ import { ControlDiarioAdminComponent } from './control-diario-admin/control-diar
 import { ControlDiarioComponent } from './control-diario/control-diario.component';
 import { TanqueoComponent } from './tanqueo/tanqueo.component';
 import { ConsorciosComponent } from './consorcios/consorcios.component';
+import { AsociacionesVehiculosComponent } from './asociaciones-vehiculos/asociaciones-vehiculos.component';
 import { AdminNavComponent } from './admin-nav/admin-nav.component';
 import { PaginationModule } from '../shared/pagination/pagination.module';
 
@@ -71,6 +72,7 @@ import { PaginationModule } from '../shared/pagination/pagination.module';
     ControlDiarioComponent,
     TanqueoComponent,
     ConsorciosComponent,
+    AsociacionesVehiculosComponent,
     AdminNavComponent
   ],
   imports: [
