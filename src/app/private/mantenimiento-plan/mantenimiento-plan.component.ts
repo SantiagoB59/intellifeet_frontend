@@ -875,6 +875,16 @@ export class MantenimientoPlanComponent implements OnInit {
     });
   }
 
+  esCorrectivo(plan: any): boolean {
+    const tipo = String(
+      plan?.tipo_mantenimiento
+      || plan?.plan_item?.tipo_mantenimiento
+      || ''
+    ).trim().toUpperCase();
+
+    return tipo === 'CORRECTIVO' || tipo === 'CR';
+  }
+
   estadoClass(estado: string): string {
 
     switch (estado) {
