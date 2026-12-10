@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { MantenimientoPlanService } from '../../services/mantenimiento-plan.service';
 import { VehiculoService } from '../../services/vehiculo.service';
 import { MaquinariaService } from '../../services/maquinaria.service';
+import { ToastService } from '../../shared/toast/toast.service';
 
 interface PlanVehiculo {
 
@@ -79,6 +80,11 @@ export class MantenimientoPlanComponent implements OnInit {
   // =========================
 
   showModal = false;
+  editandoId: number | null = null;
+
+  get esEdicion(): boolean {
+    return this.editandoId !== null;
+  }
 
   // =========================
   // FORM
@@ -99,7 +105,8 @@ export class MantenimientoPlanComponent implements OnInit {
     private vehiculoService: VehiculoService,
     private maquinariaService: MaquinariaService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private toastService: ToastService
   ) { }
 
   // =========================================================
@@ -245,7 +252,7 @@ export class MantenimientoPlanComponent implements OnInit {
 
         next: (res) => {
 
-          this.planes = res;
+          this.planes = this.normalizarEstados(res);
         },
 
         error: (err) => {
@@ -270,7 +277,7 @@ export class MantenimientoPlanComponent implements OnInit {
 
         next: (res) => {
 
-          this.planes = res;
+          this.planes = this.normalizarEstados(res);
         },
 
         error: (err) => {
@@ -504,6 +511,7 @@ export class MantenimientoPlanComponent implements OnInit {
 
   abrirModal(): void {
 
+    this.editandoId = null;
     this.resetForm();
 
     if (this.tipo === 'maquinaria') {
@@ -521,8 +529,74 @@ export class MantenimientoPlanComponent implements OnInit {
   cerrarModal(): void {
 
     this.showModal = false;
+    this.editandoId = null;
 
     this.resetForm();
+  }
+
+  editar(plan: PlanVehiculo): void {
+
+    this.editandoId = plan.id;
+
+    this.plan_item_id = Number(
+      (plan as any).plan_item_id ?? plan.plan_item?.id
+    ) || 0;
+
+    this.tipo_control = (
+      plan.tipo_control ||
+      (this.tipo === 'maquinaria' ? 'HORAS' : 'KM')
+    ) as 'KM' | 'DIAS' | 'HORAS';
+
+    if (this.tipo === 'maquinaria') {
+      this.frecuencia_valor =
+        (plan as any).frecuencia_horas || 0;
+      this.alerta_valor =
+        (plan as any).alerta_horas || 0;
+    } else {
+      this.frecuencia_valor =
+        (plan as any).frecuencia_valor || 0;
+      this.alerta_valor =
+        (plan as any).alerta_valor || 0;
+    }
+
+    this.showModal = true;
+  }
+
+  eliminar(plan: PlanVehiculo): void {
+
+    const confirmado = window.confirm(
+      `¿Eliminar el plan "${plan.nombre}" de este ${this.tipo === 'vehiculo' ? 'vehículo' : 'equipo'}?\n\nEl histórico de mantenimientos se conservará.`
+    );
+
+    if (!confirmado) {
+      return;
+    }
+
+    const peticion = this.tipo === 'maquinaria'
+      ? this.service.eliminarPlanMaquinaria(plan.id)
+      : this.service.eliminarPlan(plan.id);
+
+    peticion.subscribe({
+      next: () => {
+        this.toastService.success('Plan de mantenimiento eliminado.');
+        this.cargarPlanes();
+      },
+      error: (err) => {
+        console.error('Error eliminando plan:', err);
+        this.toastService.error(
+          err?.error?.error ||
+          'No fue posible eliminar el plan.'
+        );
+      }
+    });
+  }
+
+  private cargarPlanes(): void {
+    if (this.tipo === 'maquinaria') {
+      this.cargarPlanesMaquinaria();
+    } else {
+      this.cargarPlanesVehiculo();
+    }
   }
 
   // =========================================================
@@ -635,14 +709,20 @@ export class MantenimientoPlanComponent implements OnInit {
         data
       );
 
-      this.service
-        .crearPlan(
-          this.entityId,
-          data
-        )
+      const peticion = this.editandoId
+        ? this.service.actualizarPlan(this.editandoId, data)
+        : this.service.crearPlan(this.entityId, data);
+
+      peticion
         .subscribe({
 
           next: () => {
+
+            this.toastService.success(
+              this.esEdicion
+                ? 'Plan actualizado correctamente.'
+                : 'Plan creado correctamente.'
+            );
 
             this.cerrarModal();
 
@@ -652,8 +732,13 @@ export class MantenimientoPlanComponent implements OnInit {
           error: (err) => {
 
             console.error(
-              'Error creando plan del vehículo:',
+              'Error guardando plan del vehículo:',
               err
+            );
+
+            this.toastService.error(
+              err?.error?.error ||
+              'No fue posible guardar el plan.'
             );
           }
         });
@@ -682,14 +767,20 @@ export class MantenimientoPlanComponent implements OnInit {
         data
       );
 
-      this.service
-        .crearPlanMaquinaria(
-          this.entityId,
-          data
-        )
+      const peticion = this.editandoId
+        ? this.service.actualizarPlanMaquinaria(this.editandoId, data)
+        : this.service.crearPlanMaquinaria(this.entityId, data);
+
+      peticion
         .subscribe({
 
           next: () => {
+
+            this.toastService.success(
+              this.esEdicion
+                ? 'Plan actualizado correctamente.'
+                : 'Plan creado correctamente.'
+            );
 
             this.cerrarModal();
 
@@ -699,8 +790,13 @@ export class MantenimientoPlanComponent implements OnInit {
           error: (err) => {
 
             console.error(
-              'Error creando plan de maquinaria:',
+              'Error guardando plan de maquinaria:',
               err
+            );
+
+            this.toastService.error(
+              err?.error?.error ||
+              'No fue posible guardar el plan.'
             );
           }
         });
@@ -768,12 +864,34 @@ export class MantenimientoPlanComponent implements OnInit {
   // BADGES
   // =========================================================
 
+  private normalizarEstados(planes: any[]): any[] {
+
+    return (planes || []).map((plan) => {
+
+      const estado = String(
+        plan?.estado || ''
+      ).trim().toUpperCase();
+
+      if (estado === 'ACTIVO') {
+        return {
+          ...plan,
+          estado: 'PROGRAMADO'
+        };
+      }
+
+      return plan;
+    });
+  }
+
   estadoClass(estado: string): string {
 
     switch (estado) {
 
       case 'ACTIVO':
         return 'badge-operativo';
+
+      case 'PROGRAMADO':
+        return 'badge-programado';
 
       case 'PENDIENTE':
         return 'badge-taller';

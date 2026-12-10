@@ -35,6 +35,9 @@ import { AnaliticaComponent } from './analitica/analitica.component';
 import { AlertasFlotantesComponent } from './alertas-flotantes/alertas-flotantes.component';
 import { ControlDiarioAdminComponent } from './control-diario-admin/control-diario-admin.component';
 import { ControlDiarioComponent } from './control-diario/control-diario.component';
+import { TanqueoComponent } from './tanqueo/tanqueo.component';
+import { ConsorciosComponent } from './consorcios/consorcios.component';
+import { AdminNavComponent } from './admin-nav/admin-nav.component';
 
 @NgModule({
   declarations: [
@@ -64,7 +67,10 @@ import { ControlDiarioComponent } from './control-diario/control-diario.componen
     AnaliticaComponent,
     AlertasFlotantesComponent,
     ControlDiarioAdminComponent,
-    ControlDiarioComponent
+    ControlDiarioComponent,
+    TanqueoComponent,
+    ConsorciosComponent,
+    AdminNavComponent
   ],
   imports: [
     CommonModule,

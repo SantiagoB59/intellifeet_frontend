@@ -27,6 +27,16 @@ interface Notificacion {
 
   vehiculo?: string;
 
+  categoria?: string;
+
+  titulo?: string;
+
+  activo?: string;
+
+  tipoActivo?: string;
+
+  icono?: string;
+
 }
 
 
@@ -373,6 +383,12 @@ export class TopbarComponent implements OnInit, OnDestroy {
 
           this.notificaciones = alertas
 
+            // 🚫 Excluir documentos de operadores
+            .filter((a) => !(
+              a.tipo === 'DOCUMENTO' &&
+              a.usuario_id
+            ))
+
             .sort((a, b) =>
 
               new Date(b.created_at).getTime()
@@ -383,27 +399,71 @@ export class TopbarComponent implements OnInit, OnDestroy {
 
             .slice(0, 10)
 
-            .map((a) => ({
+            .map((a) => {
 
-              id: a.id,
+              let activo = 'Sistema';
 
-              mensaje: a.mensaje,
+              let tipoActivo = 'SISTEMA';
 
-              fecha:
-                new Date(a.created_at),
+              let icono = '🔔';
 
-              leida: false,
+              if (a.vehiculo) {
 
-              prioridad:
-                a.prioridad,
+                activo =
+                  a.vehiculo.placa ||
+                  `Vehículo #${a.vehiculo.id}`;
 
-              tipo:
-                a.tipo,
+                tipoActivo = 'VEHÍCULO';
 
-              vehiculo:
-                a.vehiculo?.placa || 'N/A'
+                icono = '🚛';
 
-            }));
+              } else if (a.maquinaria) {
+
+                activo =
+                  a.maquinaria.codigo ||
+                  `Maquinaria #${a.maquinaria.id}`;
+
+                tipoActivo = 'MAQUINARIA';
+
+                icono = '🚜';
+
+              }
+
+              return {
+
+                id: a.id,
+
+                mensaje: a.mensaje,
+
+                fecha:
+                  new Date(a.created_at),
+
+                leida: false,
+
+                prioridad:
+                  a.prioridad,
+
+                tipo:
+                  a.tipo,
+
+                categoria:
+                  a.categoria,
+
+                titulo:
+                  a.titulo,
+
+                activo,
+
+                tipoActivo,
+
+                icono,
+
+                // La plantilla actual sigue usando esta propiedad.
+                vehiculo: activo
+
+              };
+
+            });
 
         },
 

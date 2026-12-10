@@ -167,10 +167,20 @@
 
                                             </button>
 
-                                            <button type="button" class="action-btn action-btn--delete"
-                                                (click)="eliminar(usuario)" title="Desactivar">
+                                            <button type="button" class="action-btn"
+                                                *ngIf="usuario.activo"
+                                                (click)="desactivar(usuario)" title="Desactivar">
 
-                                                <i class="fas fa-trash"></i>
+                                                <i class="fas fa-ban"></i>
+
+                                            </button>
+
+                                            <button type="button" class="action-btn action-btn--delete"
+                                                *ngIf="esOperadorRegistro(usuario)"
+                                                (click)="eliminarDefinitivamente(usuario)"
+                                                title="Eliminar definitivamente">
+
+                                                <i class="fas fa-trash-alt"></i>
 
                                             </button>
 
@@ -703,17 +713,19 @@
         <div class="delete-modal-header">
 
             <div class="delete-header-icon">
-                <i class="fas fa-trash-alt"></i>
+                <i class="fas" [ngClass]="modoEliminacion === 'eliminar' ? 'fa-trash-alt' : 'fa-ban'"></i>
             </div>
 
             <div>
 
                 <h2>
-                    Desactivar usuario
+                    {{ modoEliminacion === 'eliminar' ? 'Eliminar definitivamente' : 'Desactivar usuario' }}
                 </h2>
 
                 <p>
-                    Esta acción no eliminará el registro de la base de datos.
+                    {{ modoEliminacion === 'eliminar'
+                        ? 'Esta acción borrará el operador y su información asociada.'
+                        : 'Esta acción no eliminará el registro de la base de datos.' }}
                 </p>
 
             </div>
@@ -738,10 +750,12 @@
             </div>
 
             <h3>
-                ¿Desea desactivar este usuario?
+                {{ modoEliminacion === 'eliminar'
+                    ? '¿Eliminar definitivamente este operador?'
+                    : '¿Desea desactivar este usuario?' }}
             </h3>
 
-            <p>
+            <p *ngIf="modoEliminacion === 'desactivar'">
 
                 <strong>
                     {{ registroEliminar?.nombre }}
@@ -751,6 +765,50 @@
                 permanecerá almacenada.
 
             </p>
+
+            <p *ngIf="modoEliminacion === 'eliminar'">
+
+                <strong>
+                    {{ registroEliminar?.nombre }}
+                </strong>
+
+                será eliminado de forma permanente junto con los registros
+                que aparecen a continuación.
+
+            </p>
+
+            <div *ngIf="modoEliminacion === 'eliminar'">
+
+                <div *ngIf="cargandoImpacto">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    Calculando impacto...
+                </div>
+
+                <ng-container *ngIf="!cargandoImpacto && impactoEliminacion">
+
+                    <p><strong>Registros que se eliminarán</strong></p>
+                    <p>
+                        {{ impactoEliminacion.eliminar.documentos }} documentos ·
+                        {{ impactoEliminacion.eliminar.asignaciones }} asignaciones ·
+                        {{ impactoEliminacion.eliminar.inspecciones }} inspecciones ·
+                        {{ impactoEliminacion.eliminar.anomalias }} anomalías ·
+                        {{ impactoEliminacion.eliminar.controles_diarios }} controles diarios ·
+                        {{ impactoEliminacion.eliminar.tanqueos }} tanqueos
+                    </p>
+
+                    <p><strong>Referencias que quedarán sin operador</strong></p>
+                    <p>
+                        {{ impactoEliminacion.desvincular.alertas }} alertas ·
+                        {{ impactoEliminacion.desvincular.revisiones_inspeccion }} revisiones de inspección ·
+                        {{ impactoEliminacion.desvincular.validaciones_control }} validaciones de control ·
+                        {{ impactoEliminacion.desvincular.validaciones_tanqueo }} validaciones de tanqueo
+                    </p>
+
+                    <p>Esta acción no se puede deshacer.</p>
+
+                </ng-container>
+
+            </div>
 
         </div>
 
@@ -772,15 +830,15 @@
 
                 <span *ngIf="!eliminando">
 
-                    <i class="fas fa-trash"></i>
-                    <span>Desactivar</span>
+                    <i class="fas" [ngClass]="modoEliminacion === 'eliminar' ? 'fa-trash-alt' : 'fa-ban'"></i>
+                    <span>{{ modoEliminacion === 'eliminar' ? 'Eliminar' : 'Desactivar' }}</span>
 
                 </span>
 
                 <span *ngIf="eliminando" class="button-loading">
 
                     <i class="fas fa-spinner fa-spin"></i>
-                    <span>Desactivando...</span>
+                    <span>{{ modoEliminacion === 'eliminar' ? 'Eliminando...' : 'Desactivando...' }}</span>
 
                 </span>
 

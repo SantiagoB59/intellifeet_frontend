@@ -80,6 +80,7 @@ export class VehiculosComponent implements OnInit {
 
       marca: [''],
       modelo: [''],
+      linea: [''],
       color: [''],
 
       vin: [''],
@@ -171,7 +172,7 @@ export class VehiculosComponent implements OnInit {
   }
   private isStaticField(field: string): boolean {
     const baseFields = [
-      'placa', 'tipo_vehiculo_id', 'marca', 'modelo', 'color',
+      'placa', 'tipo_vehiculo_id', 'marca', 'modelo', 'linea', 'color',
       'vin', 'numero_chasis', 'numero_motor',
       'propietario', 'cc_propietario',
       'conductor', 'cc_conductor',
@@ -239,6 +240,7 @@ export class VehiculosComponent implements OnInit {
         tipo_vehiculo_id: full.tipo_vehiculo_id,
         marca: full.marca,
         modelo: full.modelo,
+        linea: full.linea,
         color: full.color,
         propietario: full.propietario,
         cc_propietario: full.cc_propietario,
@@ -351,6 +353,7 @@ export class VehiculosComponent implements OnInit {
         tipo_vehiculo_id: full.tipo_vehiculo_id,
         marca: full.marca,
         modelo: full.modelo,
+        linea: full.linea,
         color: full.color,
         propietario: full.propietario,
         cc_propietario: full.cc_propietario,
@@ -674,7 +677,20 @@ export class VehiculosComponent implements OnInit {
 
   formatDate(date?: string | null): string {
     if (!date) return '';
-    const d = new Date(date);
+
+    // Si ya viene en formato YYYY-MM-DD, conservarlo sin convertirlo.
+    const fecha = String(date).trim();
+    const match = fecha.match(/^(\d{4})-(\d{2})-(\d{2})/);
+
+    if (match) {
+      return `${match[1]}-${match[2]}-${match[3]}`;
+    }
+
+    // Compatibilidad con fechas que vienen en otro formato.
+    const d = new Date(fecha);
+
+    if (Number.isNaN(d.getTime())) return '';
+
     return d.toISOString().split('T')[0];
   }
 

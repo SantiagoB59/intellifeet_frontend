@@ -635,6 +635,12 @@ $radius-sm: 9px;
 
 /* ACTIVO */
 
+.badge-programado {
+  color: #1d4ed8;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+}
+
 .badge-operativo {
 
   color: #15803d;
@@ -1557,4 +1563,37 @@ $radius-sm: 9px;
 
   }
 
+}
+/* =========================================================
+   ACCIONES DE PLAN
+   ========================================================= */
+
+.row-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.btn-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.5rem;
+  border: 1px solid transparent;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-row--editar {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+}
+
+.btn-row--eliminar {
+  background: #fef2f2;
+  color: #b91c1c;
+  border-color: #fecaca;
 }

@@ -30,6 +30,19 @@ export class MantenimientoPlanService {
     );
   }
 
+  actualizarPlan(id: number, data: any): Observable<any> {
+    return this.http.put(
+      `${this.api}/api/plan/${id}`,
+      data
+    );
+  }
+
+  eliminarPlan(id: number): Observable<any> {
+    return this.http.delete(
+      `${this.api}/api/plan/${id}`
+    );
+  }
+
   completarPlan(id: number): Observable<any> {
 
     return this.http.put(
@@ -57,6 +70,19 @@ export class MantenimientoPlanService {
     return this.http.post(
       `${this.api}/api/maquinaria/${maquinariaId}/plan`,
       data
+    );
+  }
+
+  actualizarPlanMaquinaria(id: number, data: any): Observable<any> {
+    return this.http.put(
+      `${this.api}/api/maquinaria/plan/${id}`,
+      data
+    );
+  }
+
+  eliminarPlanMaquinaria(id: number): Observable<any> {
+    return this.http.delete(
+      `${this.api}/api/maquinaria/plan/${id}`
     );
   }
 

@@ -31,11 +31,19 @@ export class PreoperacionalService {
   // INICIAR INSPECCIÓN
   // ===========================
 
-  iniciarInspeccion(): Observable<any> {
+  iniciarInspeccion(
+    consorcioId?: number | string | null
+  ): Observable<any> {
+
+    const body: any = {};
+
+    if (consorcioId != null && consorcioId !== '') {
+      body.consorcio_id = consorcioId;
+    }
 
     return this.http.post(
       `${this.apiUrl}/iniciar`,
-      {}
+      body
     );
 
   }

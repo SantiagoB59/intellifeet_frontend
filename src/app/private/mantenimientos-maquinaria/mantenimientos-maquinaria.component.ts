@@ -96,7 +96,7 @@ export class MantenimientosMaquinariaComponent implements OnInit {
 
       maquinaria_id: this.maquinaria_id,
 
-      tipo: this.tipo,
+      tipo: this.tipo ? this.normalizarTipo(this.tipo) : undefined,
 
       desde: this.desde,
 
@@ -230,9 +230,19 @@ export class MantenimientosMaquinariaComponent implements OnInit {
   // =========================
   // BADGES
   // =========================
+  private normalizarTipo(tipo?: string | null): string {
+    const mapa: { [key: string]: string } = {
+      'PR': 'PR', 'PREVENTIVO': 'PR', 'PREVENTIVA': 'PR',
+      'CR': 'CR', 'CORRECTIVO': 'CR', 'CORRECTIVA': 'CR',
+      'I': 'I', 'INSPECCION': 'I', 'INSPECCIÓN': 'I',
+      'C': 'C', 'CAMBIO': 'C'
+    };
+    return mapa[String(tipo || '').trim().toUpperCase()] || 'PR';
+  }
+
   getTipoClass(tipo: string): string {
 
-    switch (tipo) {
+    switch (this.normalizarTipo(tipo)) {
 
       case 'PR':
         return 'badge-operativo';
@@ -255,7 +265,7 @@ export class MantenimientosMaquinariaComponent implements OnInit {
 
   getTipoTexto(tipo: string): string {
 
-    switch (tipo) {
+    switch (this.normalizarTipo(tipo)) {
 
       case 'PR':
         return 'Preventivo';

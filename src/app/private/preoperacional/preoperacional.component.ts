@@ -1,6 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { finalize } from 'rxjs/operators';
 import { PreoperacionalService } from 'src/app/services/preoperacional.service';
+import {
+    Consorcio,
+    ConsorcioService
+} from 'src/app/services/consorcio.service';
 
 @Component({
     selector: 'app-preoperacional',
@@ -13,6 +17,9 @@ export class PreoperacionalComponent implements OnInit {
     cargando = true;
 
     activo: any = null;
+
+    consorcios: Consorcio[] = [];
+    consorcioSeleccionado: number | null = null;
 
     plantilla: any = null;
 
@@ -94,15 +101,44 @@ export class PreoperacionalComponent implements OnInit {
 
 
     constructor(
-        private inspeccionService: PreoperacionalService
+        private inspeccionService: PreoperacionalService,
+        private consorcioService: ConsorcioService
     ) { }
 
     ngOnInit(): void {
         console.log('==============================');
         console.log('PREOPERACIONAL INICIANDO');
         console.log('==============================');
+        this.cargarConsorcios();
         this.cargarPlantilla();
 
+    }
+
+    get consorcioSeleccionadoNombre(): string {
+        const encontrado = this.consorcios.find(
+            (item) => item.id === this.consorcioSeleccionado
+        );
+
+        return encontrado?.nombre || 'Sin consorcio';
+    }
+
+    cargarConsorcios(): void {
+        this.consorcioService.listar(true).subscribe({
+            next: (data) => {
+                this.consorcios = Array.isArray(data) ? data : [];
+
+                if (
+                    this.consorcioSeleccionado === null
+                    && this.consorcios.length > 0
+                ) {
+                    this.consorcioSeleccionado = this.consorcios[0].id;
+                }
+            },
+            error: (err) => {
+                console.error('Error cargando consorcios:', err);
+                this.consorcios = [];
+            }
+        });
     }
 
     // ==========================================
@@ -133,6 +169,11 @@ export class PreoperacionalComponent implements OnInit {
 
                     this.yaRealizada = resp.ya_realizada;
                     this.inspeccionHoy = resp.inspeccion_hoy;
+
+                    if (this.inspeccionHoy?.consorcio_id) {
+                        this.consorcioSeleccionado =
+                            this.inspeccionHoy.consorcio_id;
+                    }
 
                     // =====================================================
                     // LECTURA ACTUAL DEL ACTIVO
@@ -263,6 +304,11 @@ export class PreoperacionalComponent implements OnInit {
                     );
 
                     this.inspeccion = resp.data;
+
+                    if (this.inspeccion?.consorcio_id) {
+                        this.consorcioSeleccionado =
+                            this.inspeccion.consorcio_id;
+                    }
 
                     // =====================================================
                     // RECUPERAR RESPUESTAS
@@ -408,13 +454,18 @@ export class PreoperacionalComponent implements OnInit {
     iniciarInspeccion(): void {
 
         this.inspeccionService
-            .iniciarInspeccion()
+            .iniciarInspeccion(this.consorcioSeleccionado)
             .subscribe({
 
                 next: (resp: any) => {
 
                     const inspeccion =
                         resp.data;
+
+                    if (inspeccion?.consorcio_id) {
+                        this.consorcioSeleccionado =
+                            inspeccion.consorcio_id;
+                    }
 
                     console.log(
                         'Respuesta iniciar inspección:',

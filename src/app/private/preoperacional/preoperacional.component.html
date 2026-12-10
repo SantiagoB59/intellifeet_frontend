@@ -18,6 +18,98 @@
 
     </div>
 
+    <!-- ========================================================= -->
+    <!-- SIN ACTIVO ASIGNADO -->
+    <!-- ========================================================= -->
+
+    <div *ngIf="!cargando && !activo" class="min-h-screen bg-slate-100 flex items-center justify-center p-5">
+
+        <div class="w-full max-w-lg">
+
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+
+                <!-- CABECERA -->
+                <div class="bg-gradient-to-r from-blue-700 to-blue-600 text-white px-6 py-8 text-center">
+
+                    <div class="w-24 h-24 mx-auto rounded-full bg-white/15 flex items-center justify-center mb-5">
+
+                        <i class="fas fa-truck text-4xl text-white"></i>
+
+                    </div>
+
+                    <h1 class="text-2xl sm:text-3xl font-bold">
+                        Sin activo asignado
+                    </h1>
+
+                    <p class="text-blue-100 mt-2 text-sm sm:text-base">
+                        No tienes ningún vehículo o maquinaria vinculada.
+                    </p>
+
+                </div>
+
+                <!-- CONTENIDO -->
+                <div class="p-6 sm:p-8 text-center">
+
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-blue-50 flex items-center justify-center mb-5">
+
+                        <i class="fas fa-link text-2xl text-blue-600"></i>
+
+                    </div>
+
+                    <h2 class="text-xl font-bold text-slate-800 mb-3">
+                        No puedes realizar una inspección
+                    </h2>
+
+                    <p class="text-slate-600 leading-relaxed text-sm sm:text-base mb-6">
+
+                        Actualmente no tienes ningún vehículo o maquinaria
+                        asignada para realizar la inspección preoperacional.
+
+                        <br><br>
+
+                        Solicita al administrador o supervisor que vincule
+                        un activo a tu usuario.
+
+                    </p>
+
+                    <!-- INFORMACIÓN -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-left">
+
+                        <div class="flex items-start gap-3">
+
+                            <div class="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center shrink-0">
+
+                                <i class="fas fa-info-circle text-blue-600"></i>
+
+                            </div>
+
+                            <div>
+
+                                <p class="font-semibold text-slate-700">
+                                    ¿Qué debes hacer?
+                                </p>
+
+                                <p class="text-sm text-slate-500 mt-1 leading-relaxed">
+
+                                    Comunícate con el responsable de la operación
+                                    para que te asigne un vehículo o maquinaria.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
 
     <!-- ========================================================= -->
     <!-- CONTENIDO -->
@@ -145,6 +237,31 @@
                     Antes de iniciar la operación debes realizar la inspección
                     preoperacional completa del vehículo o maquinaria.
                 </p>
+
+                <div class="mt-6 text-left">
+                    <label class="text-xs font-bold uppercase text-slate-500">
+                        Consorcio
+                    </label>
+
+                    <select
+                        [(ngModel)]="consorcioSeleccionado"
+                        class="mt-2 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-3 text-slate-800 outline-none focus:border-blue-500">
+
+                        <option [ngValue]="null">Sin consorcio</option>
+
+                        <option
+                            *ngFor="let consorcio of consorcios"
+                            [ngValue]="consorcio.id">
+                            {{ consorcio.nombre }}
+                        </option>
+
+                    </select>
+
+                    <p class="mt-2 text-xs text-slate-500">
+                        El logo y los datos de este consorcio se usarán
+                        en la cabecera del preoperacional.
+                    </p>
+                </div>
 
                 <button type="button" (click)="iniciarInspeccion()"
                     class="mt-7 w-full bg-blue-600 hover:bg-blue-700 transition text-white rounded-2xl py-4 text-base sm:text-lg font-bold shadow-lg">
