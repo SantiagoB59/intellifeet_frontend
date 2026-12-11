@@ -177,6 +177,7 @@
             <th>Lugar</th>
             <th>Lectura inicial cabezote</th>
             <th>Km acumulados</th>
+            <th>Km actual cabezote</th>
             <th>Km actual no automotor</th>
             <th>Desde</th>
             <th>Acciones</th>
@@ -224,6 +225,17 @@
               <strong class="accent-value">
                 {{ a.km_acumulados | number:'1.0-0' }} km
               </strong>
+            </td>
+
+            <td>
+              <strong>
+                {{ a.cabezote_km_actual | number:'1.0-0' }} km
+              </strong>
+              <small
+                class="block-muted"
+                *ngIf="a.ultima_lectura_cabezote != null">
+                Última lectura: {{ a.ultima_lectura_cabezote | number:'1.0-0' }}
+              </small>
             </td>
 
             <td>

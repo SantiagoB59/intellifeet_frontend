@@ -11,6 +11,8 @@ export interface AsociacionVehiculo {
   no_automotor_id: number;
   cabezote_placa?: string;
   cabezote_tipo?: string;
+  cabezote_km_actual?: number;
+  cabezote_km_estimado?: number;
   no_automotor_placa?: string;
   no_automotor_tipo?: string;
   no_automotor_km_actual?: number;
