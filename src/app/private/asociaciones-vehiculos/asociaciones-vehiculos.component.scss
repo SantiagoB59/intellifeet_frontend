@@ -581,3 +581,52 @@ textarea.form-input {
     max-height: 95vh;
   }
 }
+
+/* =========================================================
+   ALINEACIÓN DE ICONOS
+   ========================================================= */
+
+.summary-icon,
+.asset-avatar,
+.selected-summary > i,
+.modal-close,
+.empty-state i {
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.summary-icon i,
+.asset-avatar i,
+.selected-summary > i,
+.modal-close i,
+.empty-state i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.summary-icon {
+  flex-shrink: 0;
+}
+
+.summary-card > div {
+  min-width: 0;
+}
+
+.asset-cell > div {
+  min-width: 0;
+}
+
+.selected-summary > i {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  font-size: 0.9rem;
+}
+.summary-icon > i,
+.asset-avatar > i {
+  width: 100%;
+  height: 100%;
+}

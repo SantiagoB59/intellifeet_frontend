@@ -56,7 +56,12 @@ export class AsociacionesVehiculosComponent implements OnInit {
 
       next: (data) => {
 
-        this.automotores = data?.automotores || [];
+        this.automotores = (data?.automotores || []).filter(
+          (vehiculo: any) => String(
+            vehiculo?.tipo_vehiculo || ''
+          ).toUpperCase().includes('TRACT')
+        );
+
         this.noAutomotores = data?.no_automotores || [];
 
         this.service.listar().subscribe({
