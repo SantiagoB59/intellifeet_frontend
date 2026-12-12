@@ -163,6 +163,13 @@ export class MantenimientosComponent implements OnInit {
   }
 
   // =========================
+  // ES CORRECTIVO
+  // =========================
+  get esCorrectivo(): boolean {
+    return this.normalizarTipo(this.nuevo.tipo) === 'CR';
+  }
+
+  // =========================
   // MODAL
   // =========================
   abrirModal(): void {
@@ -268,7 +275,17 @@ export class MantenimientosComponent implements OnInit {
 
     this.nuevo.vehiculo_plan_item_id = p.vehiculo_plan_item_id;
 
-    this.nuevo.tipo = p.plan_item?.tipo_mantenimiento || 'PR';
+    this.nuevo.tipo = this.normalizarTipo(
+      p.plan_item?.tipo_mantenimiento
+    );
+
+    // Siempre se registra el kilometraje al momento del
+    // mantenimiento (también en correctivos) para trazabilidad.
+    if (this.nuevo.km == null && this.vehiculoSeleccionado) {
+
+      this.nuevo.km = this.vehiculoSeleccionado.km_estimado;
+
+    }
 
     this.busquedaPlan = p.plan_item?.nombre || p.plan_item?.descripcion || '';
   }
@@ -296,7 +313,11 @@ export class MantenimientosComponent implements OnInit {
     if (!this.nuevo.vehiculo_id) return alert('Seleccione vehículo');
     if (!this.nuevo.vehiculo_plan_item_id) return alert('Seleccione mantenimiento');
     if (!this.nuevo.fecha) return alert('Seleccione fecha');
-    if (!this.nuevo.km) return alert('Ingrese kilometraje');
+
+    // Se registra el kilometraje al momento del mantenimiento.
+    if (!this.nuevo.km) {
+      return alert('Ingrese el kilometraje al momento del mantenimiento');
+    }
 
     const formData = new FormData();
 

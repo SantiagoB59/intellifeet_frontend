@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { finalize } from 'rxjs/operators';
+import { AuthService } from 'src/app/services/auth.service';
 import { PreoperacionalService } from 'src/app/services/preoperacional.service';
 import {
     Consorcio,
@@ -17,6 +18,11 @@ export class PreoperacionalComponent implements OnInit {
     cargando = true;
 
     activo: any = null;
+
+    // Los roles administrativos pueden elegir entre varios activos.
+    esAdmin = false;
+    activos: any[] = [];
+    activoSeleccionado = '';
 
     consorcios: Consorcio[] = [];
     consorcioSeleccionado: number | null = null;
@@ -102,24 +108,89 @@ export class PreoperacionalComponent implements OnInit {
 
     constructor(
         private inspeccionService: PreoperacionalService,
-        private consorcioService: ConsorcioService
+        private consorcioService: ConsorcioService,
+        private authService: AuthService
     ) { }
 
     ngOnInit(): void {
         console.log('==============================');
         console.log('PREOPERACIONAL INICIANDO');
         console.log('==============================');
+
+        const usuario = this.authService.getUser();
+        const rol = (
+            usuario?.rol || ''
+        ).toString().toLowerCase().trim();
+
+        this.esAdmin = [
+            'admin',
+            'administrador',
+            'supervisor'
+        ].includes(rol);
+
+        if (this.esAdmin) {
+            this.cargarActivos();
+        }
+
         this.cargarConsorcios();
         this.cargarPlantilla();
 
     }
 
-    get consorcioSeleccionadoNombre(): string {
-        const encontrado = this.consorcios.find(
-            (item) => item.id === this.consorcioSeleccionado
-        );
+    // ==========================================
+    // TIPO DE LECTURA SEGÚN EL ACTIVO
+    // ==========================================
 
-        return encontrado?.nombre || 'Sin consorcio';
+    get tipoMedicion(): string {
+
+        if (this.activo?.tipo === 'MAQUINARIA') {
+            return 'HOROMETRO';
+        }
+
+        if (this.activo?.tipo === 'VEHICULO') {
+
+            const tipoPlantilla = (
+                this.inspeccion?.tipo_medicion ||
+                this.plantilla?.tipo_medicion ||
+                'NINGUNO'
+            );
+
+            return tipoPlantilla === 'NINGUNO'
+                ? 'NINGUNO'
+                : 'KILOMETRAJE';
+        }
+
+        return (
+            this.inspeccion?.tipo_medicion ||
+            this.plantilla?.tipo_medicion ||
+            'NINGUNO'
+        );
+    }
+
+    get esHorometro(): boolean {
+        return this.tipoMedicion === 'HOROMETRO';
+    }
+
+    get etiquetaLectura(): string {
+        return this.esHorometro
+            ? 'Horómetro'
+            : 'Kilometraje';
+    }
+
+    get etiquetaLecturaLower(): string {
+        return this.etiquetaLectura.toLowerCase();
+    }
+
+    get placeholderLectura(): string {
+        return this.esHorometro
+            ? 'Ej: 4820'
+            : 'Ej: 125430';
+    }
+
+    get unidadLectura(): string {
+        return this.esHorometro
+            ? 'horas'
+            : 'km';
     }
 
     cargarConsorcios(): void {
@@ -142,15 +213,81 @@ export class PreoperacionalComponent implements OnInit {
     }
 
     // ==========================================
+    // ACTIVOS DEL ADMINISTRADOR
+    // ==========================================
+
+    cargarActivos(): void {
+
+        this.inspeccionService
+            .obtenerMisActivos()
+            .subscribe({
+                next: (resp: any) => {
+                    this.activos = resp?.data || [];
+                },
+                error: (err) => {
+                    console.error(
+                        'Error cargando activos:',
+                        err
+                    );
+                    this.activos = [];
+                }
+            });
+    }
+
+    get consorcioSeleccionadoNombre(): string {
+        const encontrado = this.consorcios.find(
+            (item) => item.id === this.consorcioSeleccionado
+        );
+
+        return encontrado?.nombre || 'Sin consorcio';
+    }
+
+    private registrarConsorcio(
+        id?: number | null,
+        nombre?: string | null
+    ): void {
+        if (!id) {
+            return;
+        }
+
+        if (!this.consorcios.some((item) => item.id === id)) {
+            this.consorcios = [
+                ...this.consorcios,
+                {
+                    id,
+                    nombre: nombre || 'Consorcio',
+                    activo: false
+                }
+            ];
+        }
+
+        this.consorcioSeleccionado = id;
+    }
+
+    onActivoChange(): void {
+
+        if (!this.activoSeleccionado) {
+            return;
+        }
+
+        const [tipo, id] = this.activoSeleccionado.split('-');
+
+        this.cargarPlantilla(tipo, Number(id));
+    }
+
+    // ==========================================
     // CARGAR PLANTILLA DEL OPERADOR
     // ==========================================
 
-    cargarPlantilla(): void {
+    cargarPlantilla(
+        tipoActivo?: string,
+        activoId?: number
+    ): void {
 
         this.cargando = true;
 
         this.inspeccionService
-            .obtenerMiPlantilla()
+            .obtenerMiPlantilla(tipoActivo, activoId)
             .pipe(
                 finalize(() => {
                     this.cargando = false;
@@ -167,12 +304,23 @@ export class PreoperacionalComponent implements OnInit {
                     this.activo = resp.activo;
                     this.plantilla = resp.plantilla;
 
+                    if (resp?.activos_disponibles) {
+                        this.activos = resp.activos_disponibles;
+                    }
+
+                    if (this.activo) {
+                        this.activoSeleccionado =
+                            `${this.activo.tipo}-${this.activo.id}`;
+                    }
+
                     this.yaRealizada = resp.ya_realizada;
                     this.inspeccionHoy = resp.inspeccion_hoy;
 
                     if (this.inspeccionHoy?.consorcio_id) {
-                        this.consorcioSeleccionado =
-                            this.inspeccionHoy.consorcio_id;
+                        this.registrarConsorcio(
+                            this.inspeccionHoy.consorcio_id,
+                            this.inspeccionHoy.consorcio_nombre
+                        );
                     }
 
                     // =====================================================
@@ -306,8 +454,10 @@ export class PreoperacionalComponent implements OnInit {
                     this.inspeccion = resp.data;
 
                     if (this.inspeccion?.consorcio_id) {
-                        this.consorcioSeleccionado =
-                            this.inspeccion.consorcio_id;
+                        this.registrarConsorcio(
+                            this.inspeccion.consorcio_id,
+                            this.inspeccion.consorcio_nombre
+                        );
                     }
 
                     // =====================================================
@@ -358,8 +508,7 @@ export class PreoperacionalComponent implements OnInit {
                     // =====================================================
 
                     this.requiereLectura =
-                        this.inspeccion?.tipo_medicion === 'KILOMETRAJE' ||
-                        this.inspeccion?.tipo_medicion === 'HOROMETRO';
+                        this.tipoMedicion !== 'NINGUNO';
 
                     this.lecturaInicialRegistrada =
                         !this.requiereLectura ||
@@ -453,8 +602,21 @@ export class PreoperacionalComponent implements OnInit {
 
     iniciarInspeccion(): void {
 
+        let tipoActivo: string | undefined;
+        let activoId: number | undefined;
+
+        if (this.esAdmin && this.activoSeleccionado) {
+            const [tipo, id] = this.activoSeleccionado.split('-');
+            tipoActivo = tipo;
+            activoId = Number(id);
+        }
+
         this.inspeccionService
-            .iniciarInspeccion(this.consorcioSeleccionado)
+            .iniciarInspeccion(
+                tipoActivo,
+                activoId,
+                this.consorcioSeleccionado
+            )
             .subscribe({
 
                 next: (resp: any) => {
@@ -463,8 +625,10 @@ export class PreoperacionalComponent implements OnInit {
                         resp.data;
 
                     if (inspeccion?.consorcio_id) {
-                        this.consorcioSeleccionado =
-                            inspeccion.consorcio_id;
+                        this.registrarConsorcio(
+                            inspeccion.consorcio_id,
+                            inspeccion.consorcio_nombre
+                        );
                     }
 
                     console.log(
@@ -541,8 +705,7 @@ export class PreoperacionalComponent implements OnInit {
                     // =====================================================
 
                     this.requiereLectura =
-                        this.inspeccion?.tipo_medicion === 'KILOMETRAJE' ||
-                        this.inspeccion?.tipo_medicion === 'HOROMETRO';
+                        this.tipoMedicion !== 'NINGUNO';
 
                     // =====================================================
                     // PRELLENAR LECTURA ACTUAL
@@ -1157,7 +1320,7 @@ export class PreoperacionalComponent implements OnInit {
             console.error(error);
 
             alert(
-                'No fue posible abrir la cámara o obtener la ubicación.'
+                'No fue posible abrir la cámara o obtener la ubicación. Verifique permisos de cámara/ubicación en el navegador/dispositivo.'
             );
 
         }
@@ -1578,7 +1741,7 @@ export class PreoperacionalComponent implements OnInit {
             console.error("ERROR CAMARA:", err);
 
             alert(
-                "No fue posible abrir la cámara.\n\n" +
+                "No fue posible abrir la cámara. Si el permiso fue denegado, habilítelo en la configuración del navegador/dispositivo.\n\n" +
                 err.message
             );
 

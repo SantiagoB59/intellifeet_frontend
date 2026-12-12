@@ -303,6 +303,12 @@
   border: 1px solid #bbf7d0;
 }
 
+.status-inactive {
+  background: #f1f5f9;
+  color: #64748b;
+  border: 1px solid #cbd5e1;
+}
+
 
 /* =========================================================
    CUERPO DE LA TARJETA
@@ -481,6 +487,18 @@
   background: #fee2e2;
   border: 1px solid #fecaca;
   color: #dc2626;
+}
+
+.action-activate {
+  background: #dcfce7;
+  border: 1px solid #bbf7d0;
+  color: #15803d;
+}
+
+.action-deactivate {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #475569;
 }
 
 .action-delete:hover {

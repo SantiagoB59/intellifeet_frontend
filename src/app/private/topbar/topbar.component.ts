@@ -341,146 +341,188 @@ export class TopbarComponent implements OnInit, OnDestroy {
   // =========================================
   // 🚨 ALERTAS + NOTIFICACIONES
   // =========================================
+cargarAlertas(): void {
 
-  cargarAlertas(): void {
+  // =========================================
+  // 📊 ESTADÍSTICAS
+  // =========================================
 
+  this.alertasService
+    .obtenerEstadisticas()
+    .subscribe({
 
-    // =========================================
-    // 📊 ESTADÍSTICAS
-    // =========================================
+      next: (data) => {
 
-    this.alertasService
-      .obtenerEstadisticas()
-      .subscribe({
+        this.estadisticasAlertas = data;
 
-        next: (data) => {
+      },
 
-          this.estadisticasAlertas = data;
+      error: (err) => {
 
-        },
+        console.error(
+          'Error estadísticas alertas',
+          err
+        );
 
-        error: (err) => {
+      }
 
-          console.error(
-            'Error estadísticas alertas',
-            err
-          );
-
-        }
-
-      });
+    });
 
 
-    // =========================================
-    // 🔔 NOTIFICACIONES
-    // =========================================
+  // =========================================
+  // 🔔 NOTIFICACIONES
+  // =========================================
 
-    this.alertasService
-      .obtenerActivas()
-      .subscribe({
+  this.alertasService
+    .obtenerActivas()
+    .subscribe({
 
-        next: (alertas: Alerta[]) => {
+      next: (alertas: Alerta[]) => {
 
-          this.notificaciones = alertas
+        this.notificaciones = alertas
 
-            // 🚫 Excluir documentos de operadores
-            .filter((a) => !(
+          // =========================================
+          // 🚫 EXCLUIR DOCUMENTOS DE OPERADORES
+          // =========================================
+          .filter((a) => {
+
+            return !(
               a.tipo === 'DOCUMENTO' &&
               a.usuario_id
-            ))
+            );
 
-            .sort((a, b) =>
+          })
 
-              new Date(b.created_at).getTime()
-              -
-              new Date(a.created_at).getTime()
+          // =========================================
+          // 🕐 ORDENAR MÁS RECIENTES PRIMERO
+          // =========================================
+          .sort((a, b) =>
 
-            )
+            new Date(b.created_at).getTime()
+            -
+            new Date(a.created_at).getTime()
 
-            .slice(0, 10)
+          )
 
-            .map((a) => {
+          // =========================================
+          // 🔟 SOLO LAS 10 MÁS RECIENTES
+          // =========================================
+          .slice(0, 10)
 
-              let activo = 'Sistema';
+          // =========================================
+          // 🔄 TRANSFORMAR PARA EL TOPBAR
+          // =========================================
+          .map((a) => {
 
-              let tipoActivo = 'SISTEMA';
+            let activo = 'Sin activo';
 
-              let icono = '🔔';
+            let tipoActivo = 'SISTEMA';
 
-              if (a.vehiculo) {
-
-                activo =
-                  a.vehiculo.placa ||
-                  `Vehículo #${a.vehiculo.id}`;
-
-                tipoActivo = 'VEHÍCULO';
-
-                icono = '🚛';
-
-              } else if (a.maquinaria) {
-
-                activo =
-                  a.maquinaria.codigo ||
-                  `Maquinaria #${a.maquinaria.id}`;
-
-                tipoActivo = 'MAQUINARIA';
-
-                icono = '🚜';
-
-              }
-
-              return {
-
-                id: a.id,
-
-                mensaje: a.mensaje,
-
-                fecha:
-                  new Date(a.created_at),
-
-                leida: false,
-
-                prioridad:
-                  a.prioridad,
-
-                tipo:
-                  a.tipo,
-
-                categoria:
-                  a.categoria,
-
-                titulo:
-                  a.titulo,
-
-                activo,
-
-                tipoActivo,
-
-                icono,
-
-                // La plantilla actual sigue usando esta propiedad.
-                vehiculo: activo
-
-              };
-
-            });
-
-        },
-
-        error: (err) => {
-
-          console.error(
-            'Error cargando alertas',
-            err
-          );
-
-        }
-
-      });
-
-  }
+            let icono = '🔔';
 
 
+            // =========================================
+            // 🚛 VEHÍCULO
+            // =========================================
+
+            if (a.vehiculo) {
+
+              activo =
+                a.vehiculo.placa ||
+                a.vehiculo.placa ||
+                `Vehículo #${a.vehiculo.id}`;
+
+              tipoActivo = 'VEHÍCULO';
+
+              icono = '🚛';
+
+            }
+
+
+            // =========================================
+            // 🚜 MAQUINARIA
+            // =========================================
+
+            else if (a.maquinaria) {
+
+              activo =
+                a.maquinaria.codigo || a.maquinaria.codigo ||
+                `Maquinaria #${a.maquinaria.id}`;
+
+              tipoActivo = 'MAQUINARIA';
+
+              icono = '🚜';
+
+            }
+
+
+            // =========================================
+            // 🔔 SIN ACTIVO
+            // =========================================
+
+            else {
+
+              activo = 'Sistema';
+
+              tipoActivo = 'SISTEMA';
+
+              icono = '🔔';
+
+            }
+
+
+            return {
+
+              id: a.id,
+
+              mensaje:
+                a.mensaje,
+
+              fecha:
+                new Date(a.created_at),
+
+              leida:
+                false,
+
+              prioridad:
+                a.prioridad,
+
+              tipo:
+                a.tipo,
+
+              categoria:
+                a.categoria,
+
+              titulo:
+                a.titulo,
+
+              activo,
+
+              tipoActivo,
+
+              icono,
+
+              // La plantilla actual usa esta propiedad.
+              vehiculo: activo
+
+            };
+
+          });
+
+      },
+
+      error: (err) => {
+
+        console.error(
+          'Error cargando alertas',
+          err
+        );
+
+      }
+
+    });
+
+}
   // =========================================
   // 🔔 NO LEÍDAS
   // =========================================

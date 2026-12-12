@@ -290,6 +290,15 @@ export class MantenimientosMaquinariaComponent implements OnInit {
 
   }
 
+  // =========================
+  // ES CORRECTIVO
+  // =========================
+  get esCorrectivo(): boolean {
+
+    return this.normalizarTipo(this.nuevo.tipo) === 'CR';
+
+  }
+
 
   // =========================
   // FILTRAR MAQUINARIAS
@@ -384,29 +393,15 @@ seleccionarPlan(p: any): void {
   this.nuevo.maquinaria_plan_item_id =
     p.maquinaria_plan_item_id;
 
-  const tipo =
-    p.plan_item?.tipo_mantenimiento;
+  this.nuevo.tipo = this.normalizarTipo(
+    p.plan_item?.tipo_mantenimiento
+  );
 
-  switch (tipo) {
+  // Siempre se registra el horómetro al momento del
+  // mantenimiento (también en correctivos) para trazabilidad.
+  if (this.nuevo.horas == null && this.maquinariaSeleccionada) {
 
-    case 'PREVENTIVO':
-      this.nuevo.tipo = 'PR';
-      break;
-
-    case 'CORRECTIVO':
-      this.nuevo.tipo = 'CR';
-      break;
-
-    case 'INSPECCION':
-      this.nuevo.tipo = 'I';
-      break;
-
-    case 'CAMBIO':
-      this.nuevo.tipo = 'C';
-      break;
-
-    default:
-      this.nuevo.tipo = 'PR';
+    this.nuevo.horas = this.maquinariaSeleccionada.horometro_actual;
 
   }
 
@@ -463,9 +458,10 @@ seleccionarPlan(p: any): void {
 
     }
 
+    // Se registra el horómetro al momento del mantenimiento.
     if (!this.nuevo.horas) {
 
-      return alert('Ingrese las horas');
+      return alert('Ingrese el horómetro al momento del mantenimiento');
 
     }
 

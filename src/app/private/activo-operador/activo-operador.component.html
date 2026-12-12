@@ -82,8 +82,11 @@
 
                         </div>
 
-                        <span class="status-badge status-active">
-                            Activo
+                        <span
+                            class="status-badge"
+                            [class.status-active]="item.activo"
+                            [class.status-inactive]="!item.activo">
+                            {{ item.activo ? 'Activa' : 'Inactiva' }}
                         </span>
 
                     </div>
@@ -214,6 +217,18 @@
 
                         <button
                             type="button"
+                            class="action-button"
+                            [class.action-deactivate]="item.activo"
+                            [class.action-activate]="!item.activo"
+                            (click)="toggleEstado(item)">
+
+                            <i class="fas" [ngClass]="item.activo ? 'fa-toggle-on' : 'fa-toggle-off'"></i>
+                            <span>{{ item.activo ? 'Desactivar' : 'Activar' }}</span>
+
+                        </button>
+
+                        <button
+                            type="button"
                             class="action-button action-delete"
                             (click)="eliminar(item)">
 
@@ -321,7 +336,7 @@
             <div class="form-group">
 
                 <label for="usuario">
-                    Operador
+                    Operador / usuario
                 </label>
 
                 <select
@@ -337,6 +352,9 @@
                         [ngValue]="usuario.id">
 
                         {{ usuario.nombre }}
+                        <small *ngIf="usuario.rol">
+                            ({{ usuario.rol }})
+                        </small>
 
                     </option>
 

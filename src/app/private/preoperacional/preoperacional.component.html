@@ -67,8 +67,15 @@
 
                         <br><br>
 
-                        Solicita al administrador o supervisor que vincule
-                        un activo a tu usuario.
+                        <ng-container *ngIf="esAdmin; else sinActivoOperador">
+                            Solicita que se vinculen vehículos a tu usuario
+                            desde «Asignar vehículos / operadores».
+                        </ng-container>
+
+                        <ng-template #sinActivoOperador>
+                            Solicita al administrador o supervisor que vincule
+                            un activo a tu usuario.
+                        </ng-template>
 
                     </p>
 
@@ -207,9 +214,54 @@
 
                     </div>
 
+
+                    <div>
+
+                        <small class="text-blue-100 uppercase">
+                            Consorcio
+                        </small>
+
+                        <div class="font-semibold text-base sm:text-lg">
+                            {{ consorcioSeleccionadoNombre }}
+                        </div>
+
+                    </div>
+
                 </div>
 
             </div>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- SELECTOR DE ACTIVO (ROLES ADMINISTRATIVOS)        -->
+        <!-- ================================================= -->
+
+        <div *ngIf="esAdmin && activos.length > 0"
+            class="mt-4 mx-4 sm:mx-5 bg-white rounded-2xl p-4 shadow-lg border border-slate-200">
+
+            <label for="activoPreoperacional" class="text-slate-500 uppercase text-xs font-bold">
+                Vehículo / maquinaria a inspeccionar
+            </label>
+
+            <select id="activoPreoperacional"
+                [(ngModel)]="activoSeleccionado"
+                (ngModelChange)="onActivoChange()"
+                class="mt-2 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-slate-800 outline-none focus:border-blue-500">
+
+                <option *ngFor="let item of activos"
+                    [value]="item.tipo + '-' + item.id">
+                    {{ item.tipo === 'VEHICULO' ? 'Vehículo' : 'Maquinaria' }} -
+                    {{ item.placa || item.codigo }}
+                    <ng-container *ngIf="item.tipo_nombre"> · {{ item.tipo_nombre }}</ng-container>
+                </option>
+
+            </select>
+
+            <p class="text-slate-500 text-xs mt-2">
+                Puedes cambiar de activo cuando lo necesites. La inspección se registra para el activo seleccionado.
+            </p>
 
         </div>
 
@@ -1129,7 +1181,7 @@
                             </h2>
 
                             <p class="text-blue-100 text-sm">
-                                Registra la lectura antes de iniciar la operación.
+                                Registra el {{ etiquetaLecturaLower }} antes de iniciar la operación.
                             </p>
 
                         </div>
@@ -1142,13 +1194,13 @@
                 <div class="p-5 sm:p-6">
 
                     <label class="block font-semibold text-slate-700 mb-2">
-                        Lectura del odómetro / horómetro
+                        {{ etiquetaLectura }} inicial
                     </label>
 
 
                     <input type="number" [(ngModel)]="lecturaInicial" min="0"
                         class="w-full border-2 border-slate-200 rounded-xl p-4 text-xl font-bold focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                        placeholder="Ej: 125430">
+                        [placeholder]="placeholderLectura">
 
 
                     <div class="mt-5">
@@ -1222,7 +1274,7 @@
                             </h2>
 
                             <p class="text-green-100 text-sm">
-                                Registra la lectura al finalizar la operación.
+                                Registra el {{ etiquetaLecturaLower }} al finalizar la operación.
                             </p>
 
                         </div>
@@ -1235,13 +1287,13 @@
                 <div class="p-5 sm:p-6">
 
                     <label class="block font-semibold text-slate-700 mb-2">
-                        Lectura final del odómetro / horómetro
+                        {{ etiquetaLectura }} final
                     </label>
 
 
                     <input type="number" [(ngModel)]="lecturaFinal" min="0"
                         class="w-full border-2 border-slate-200 rounded-xl p-4 text-xl font-bold focus:ring-2 focus:ring-green-500 focus:border-green-500"
-                        placeholder="Ej: 125580">
+                        [placeholder]="placeholderLectura">
 
 
                     <div class="mt-5">

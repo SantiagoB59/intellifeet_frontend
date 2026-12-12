@@ -150,7 +150,6 @@ setActiveByUrl(url: string) {
   );
 
 
-  // ✅ Solo cambia si encontró una ruta válida
   if (match) {
 
     this.activeSection = match.key;
@@ -182,7 +181,7 @@ setActiveByUrl(url: string) {
       key: 'dashboard',
       label: 'Mapa en Vivo',
       icon: 'fas fa-map-marked-alt',
-      route: '/dashboard',
+      route: '/dashboard/mapa',
       roles: ['admin', 'supervisor']
     },
     {
@@ -218,7 +217,7 @@ setActiveByUrl(url: string) {
       key: 'gestion',
       label: 'Gestión',
       icon: 'fas fa-tools',
-      roles: ['admin', 'supervisor', 'mecanico','operador'],
+      roles: ['admin', 'supervisor', 'mecanico'],
       children: [
         {
           key: 'plan',
@@ -232,37 +231,47 @@ setActiveByUrl(url: string) {
           label: 'Mantenimientos realizados vehiculos',
           icon: 'fas fa-solid fa-truck',
           route: '/dashboard/mantenimientos',
-          roles: ['admin', 'supervisor', 'mecanico','operador']
+          roles: ['admin', 'supervisor', 'mecanico']
         },
         {
           key: 'mantenimiento-maquinaria',
           label: 'Mantenimientos realizados maquinaria',
           icon: 'fas fa-tools',
           route: '/dashboard/mantenimiento-maquinaria',
-          roles: ['admin', 'supervisor', 'mecanico','operador']
+          roles: ['admin', 'supervisor', 'mecanico']
         }
       ]
     },
     {
-      key: 'preoperacional',
-      label: 'Preoperacional',
+      // Flujos que se ejecutan "como operador": se elige un
+      // vehículo asignado y se preopera / factura / tanquea.
+      key: 'operacionDiaria',
+      label: 'Operación diaria',
       icon: 'fas fa-clipboard-check',
-      route: '/dashboard/preoperacional',
-      roles: ['operador']
-    },
-    {
-      key: 'control-diario',
-      label: 'Facturero',
-      icon: 'fas fa-map-marked-alt',
-      route: '/dashboard/control-diario',
-      roles: ['operador']
-    },
-    {
-      key: 'tanqueo',
-      label: 'Tanquear',
-      icon: 'fas fa-gas-pump',
-      route: '/dashboard/tanqueo',
-      roles: ['operador']
+      roles: ['operador', 'admin', 'administrador', 'supervisor'],
+      children: [
+        {
+          key: 'preoperacional',
+          label: 'Preoperacional',
+          icon: 'fas fa-clipboard-check',
+          route: '/dashboard/preoperacional',
+          roles: ['operador', 'admin', 'administrador', 'supervisor']
+        },
+        {
+          key: 'control-diario',
+          label: 'Facturero',
+          icon: 'fas fa-map-marked-alt',
+          route: '/dashboard/control-diario',
+          roles: ['operador', 'admin', 'administrador', 'supervisor']
+        },
+        {
+          key: 'tanqueo',
+          label: 'Tanquear',
+          icon: 'fas fa-gas-pump',
+          route: '/dashboard/tanqueo',
+          roles: ['operador', 'admin', 'administrador', 'supervisor']
+        }
+      ]
     }
   ];
   // =========================
@@ -327,6 +336,7 @@ setActiveByUrl(url: string) {
       case 'tanqueo':
       case 'tanqueo-admin':
       case 'asociaciones-vehiculos':
+      case 'consorcios':
         return `${base} bg-blue-50 text-blue-700 ring-blue-200`;
 
       default:
