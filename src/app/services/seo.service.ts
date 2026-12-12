@@ -44,8 +44,8 @@ export class SeoService {
     '/recursos': {
       titulo: 'Recursos para gestión de flotas | IntelliFeet',
       descripcion:
-        'Guías, checklists y artículos prácticos sobre preoperacional, ' +
-        'mantenimiento preventivo y control de combustible.'
+        'Guías, checklists, presentación comercial y artículos prácticos sobre ' +
+        'preoperacional, mantenimiento preventivo y control de combustible.'
     },
 
     '/recursos/preoperacional-digital': {
