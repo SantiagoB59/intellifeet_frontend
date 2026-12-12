@@ -44,7 +44,7 @@ export class SeoService {
     '/recursos': {
       titulo: 'Recursos para gestión de flotas | IntelliFeet',
       descripcion:
-        'Guías, checklists, presentación comercial y artículos prácticos sobre ' +
+        'Guías, presentación comercial y artículos prácticos sobre ' +
         'preoperacional, mantenimiento preventivo y control de combustible.'
     },
 

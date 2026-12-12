@@ -1514,6 +1514,147 @@
 
 
     <!-- =======================================================
+       RECURSOS Y PRECIOS
+  ======================================================== -->
+
+    <section class="landing-section relative overflow-hidden bg-[#101B33] py-20" id="explorar">
+
+        <div
+            class="pointer-events-none absolute inset-0 opacity-20"
+            style="background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 60px 60px;">
+        </div>
+
+        <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#D5AD48]/10 blur-3xl"></div>
+
+        <div class="relative mx-auto max-w-6xl px-6">
+
+            <div class="text-center">
+
+                <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#D5AD48]">
+                    <span class="h-px w-7 bg-[#D5AD48]"></span>
+                    Explora IntelliFleet
+                    <span class="h-px w-7 bg-[#D5AD48]"></span>
+                </span>
+
+                <h2 class="mt-4 text-3xl font-bold text-white md:text-4xl">
+                    Recursos y precios, sin dar vueltas
+                </h2>
+
+                <p class="mx-auto mt-3 max-w-2xl text-slate-400">
+                    Mira la plataforma en acción, descarga la presentación comercial
+                    o encuentra el plan que se ajusta a tu operación.
+                </p>
+
+            </div>
+
+
+            <div class="mt-10 grid gap-6 md:grid-cols-2">
+
+                <!-- RECURSOS -->
+                <a
+                    routerLink="/recursos"
+                    class="group relative overflow-hidden rounded-2xl border border-[#D5AD48]/40 bg-[#0B1224] transition hover:border-[#D5AD48]"
+                >
+
+                    <div class="relative h-44 overflow-hidden">
+
+                        <img
+                            src="assets/recursos/mockup-preview.jpg"
+                            alt="Presentación comercial de IntelliFleet"
+                            class="h-full w-full object-cover object-top opacity-80 transition duration-500 group-hover:scale-105 group-hover:opacity-100"
+                            loading="lazy">
+
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0B1224] via-[#0B1224]/40 to-transparent"></div>
+
+                        <span class="absolute left-5 top-5 rounded-full bg-[#D5AD48] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#101B33]">
+                            Destacado
+                        </span>
+
+                    </div>
+
+                    <div class="p-7">
+
+                        <div class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#D5AD48]">
+                            <i class="fas fa-book-open"></i>
+                            Recursos
+                        </div>
+
+                        <h3 class="mt-3 text-xl font-bold text-white">
+                            Guías, presentación y artículos
+                        </h3>
+
+                        <p class="mt-2 text-sm leading-relaxed text-slate-400">
+                            Descarga la presentación comercial, lee las guías de
+                            preoperacional, mantenimiento y combustible, y comparte
+                            el material con tu equipo.
+                        </p>
+
+                        <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#D5AD48] transition group-hover:gap-3">
+                            Explorar recursos
+                            <i class="fas fa-arrow-right text-xs"></i>
+                        </span>
+
+                    </div>
+
+                </a>
+
+
+                <!-- PRECIOS -->
+                <a
+                    routerLink="/precios"
+                    class="group relative overflow-hidden rounded-2xl border border-blue-500/30 bg-[#0B1224] transition hover:border-blue-400"
+                >
+
+                    <div class="relative flex h-44 items-center justify-center overflow-hidden bg-gradient-to-br from-[#162744] to-[#0B1224]">
+
+                        <div
+                            class="absolute inset-0 opacity-20"
+                            style="background-image: radial-gradient(circle at 50% 50%, rgba(61,123,217,.55), transparent 62%);">
+                        </div>
+
+                        <div class="relative text-center">
+                            <i class="fas fa-layer-group text-5xl text-blue-400"></i>
+                            <p class="mt-3 text-xs font-bold uppercase tracking-[0.18em] text-blue-300">
+                                3 planes
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="p-7">
+
+                        <div class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-blue-300">
+                            <i class="fas fa-tags"></i>
+                            Precios
+                        </div>
+
+                        <h3 class="mt-3 text-xl font-bold text-white">
+                            Planes para cada tamaño de flota
+                        </h3>
+
+                        <p class="mt-2 text-sm leading-relaxed text-slate-400">
+                            Desde flotas pequeñas hasta operaciones empresariales.
+                            Compara los planes y solicita una cotización a tu medida.
+                        </p>
+
+                        <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-300 transition group-hover:gap-3">
+                            Ver precios
+                            <i class="fas fa-arrow-right text-xs"></i>
+                        </span>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =======================================================
        CTA
   ======================================================== -->
 
@@ -1673,6 +1814,8 @@
         </div>
 
     </footer>
+
+    <app-creditos></app-creditos>
 
 </div>
 

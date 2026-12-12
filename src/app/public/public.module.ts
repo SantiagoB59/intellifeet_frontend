@@ -20,6 +20,7 @@ import { RecursosComponent } from './pages/recursos/recursos.component';
 import { RecursoDetalleComponent } from './pages/recursos/recurso-detalle.component';
 import { PrivacidadComponent } from './pages/privacidad/privacidad.component';
 import { TestimoniosComponent } from './pages/landing/sections/testimonios/testimonios.component';
+import { CreditosComponent } from './components/creditos/creditos.component';
 import { RouterModule } from '@angular/router';
 
 
@@ -49,7 +50,8 @@ import { RouterModule } from '@angular/router';
     PublicRoutingModule,
     ReactiveFormsModule,
     FormsModule,
-    RouterModule
+    RouterModule,
+    CreditosComponent
   ]
 })
 export class PublicModule { }

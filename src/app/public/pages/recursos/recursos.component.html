@@ -1,16 +1,18 @@
 ﻿<app-navbar></app-navbar>
 
-<div class="min-h-screen bg-[#030712] text-slate-100">
+<div class="relative min-h-screen overflow-hidden bg-[#030712] text-slate-100">
 
-  <main class="pt-28 pb-20">
+  <div class="pointer-events-none absolute -top-40 left-1/2 h-80 w-[42rem] -translate-x-1/2 rounded-full bg-[#D5AD48]/10 blur-3xl"></div>
+
+  <main class="relative pt-28 pb-20">
 
     <!-- HERO -->
     <section class="max-w-4xl mx-auto px-6 text-center">
 
-      <span class="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.18em] text-blue-400 uppercase">
-        <span class="w-7 h-px bg-blue-600"></span>
+      <span class="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.18em] text-[#D5AD48] uppercase">
+        <span class="w-7 h-px bg-[#D5AD48]"></span>
         Recursos
-        <span class="w-7 h-px bg-blue-600"></span>
+        <span class="w-7 h-px bg-[#D5AD48]"></span>
       </span>
 
       <h1 class="mt-5 text-4xl md:text-5xl font-extrabold leading-tight">
@@ -22,9 +24,30 @@
         Sin teoría de más: lo que puedes aplicar esta semana.
       </p>
 
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+
+        <a
+          href="/assets/recursos/mockup-intellifeet.pdf"
+          download
+          class="inline-flex items-center gap-2 rounded-lg bg-[#D5AD48] px-5 py-3 text-sm font-bold text-[#101B33] transition hover:bg-[#F1D48A]"
+        >
+          <i class="fas fa-file-pdf"></i>
+          Descargar presentación
+        </a>
+
+        <a
+          routerLink="/solicitar-demo"
+          class="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-5 py-3 text-sm font-bold text-slate-100 transition hover:border-[#D5AD48] hover:text-[#D5AD48]"
+        >
+          Solicitar demo
+          <i class="fas fa-arrow-right text-xs"></i>
+        </a>
+
+      </div>
+
     </section>
 
-    <!-- ARTÃCULOS -->
+    <!-- ARTÍCULOS -->
     <section class="max-w-6xl mx-auto px-6 mt-14 grid gap-6 md:grid-cols-3">
 
       <article
@@ -54,61 +77,6 @@
         </a>
 
       </article>
-
-    </section>
-
-    <!-- LEAD MAGNET -->
-    <section class="max-w-6xl mx-auto px-6 mt-16">
-
-      <div class="grid gap-8 rounded-2xl border border-blue-500/30 bg-gradient-to-br from-blue-950/50 to-slate-950 p-8 md:grid-cols-[1.4fr_1fr] md:p-10">
-
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-blue-300">
-            Descarga gratuita
-          </span>
-
-          <h2 class="mt-3 text-2xl md:text-3xl font-bold">
-            Checklist de inspección preoperacional
-          </h2>
-
-          <p class="mt-3 text-slate-400 leading-relaxed">
-            La lista de verificación que debería completar el conductor antes de
-            arrancar: documentos, llantas, luces, frenos, niveles y seguridad.
-            Imprímela o úsala como base para digitalizar tu proceso.
-          </p>
-
-          <div class="mt-6 flex flex-wrap gap-3">
-            <a
-              href="/assets/recursos/checklist-preoperacional.pdf"
-              download
-              class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-500"
-            >
-              <i class="fas fa-file-pdf"></i>
-              Descargar PDF
-            </a>
-
-            <a
-              href="/assets/recursos/checklist-preoperacional.xlsx"
-              download
-              class="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-5 py-3 text-sm font-bold text-slate-100 transition hover:border-blue-500 hover:text-blue-300"
-            >
-              <i class="fas fa-file-excel"></i>
-              Descargar Excel
-            </a>
-          </div>
-        </div>
-
-        <div class="flex items-center justify-center">
-          <div class="rounded-2xl border border-slate-700/60 bg-slate-900/70 p-6 text-center">
-            <i class="fas fa-clipboard-check text-5xl text-blue-400"></i>
-            <p class="mt-4 text-sm font-semibold">Formato listo para usar</p>
-            <p class="mt-1 text-xs text-slate-400">
-              Basado en inspecciones reales de flota
-            </p>
-          </div>
-        </div>
-
-      </div>
 
     </section>
 
@@ -220,5 +188,7 @@
     </section>
 
   </main>
+
+  <app-creditos></app-creditos>
 </div>
 
