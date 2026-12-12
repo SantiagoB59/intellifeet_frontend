@@ -185,6 +185,13 @@ setActiveByUrl(url: string) {
       roles: ['admin', 'supervisor']
     },
     {
+      key: 'solicitudes-demo',
+      label: 'Solicitudes web',
+      icon: 'fas fa-inbox',
+      route: '/dashboard/solicitudes-demo',
+      roles: ['admin', 'administrador', 'supervisor']
+    },
+    {
       key: 'operaciones',
       label: 'Operaciones',
       icon: 'fas fa-cogs',
@@ -337,6 +344,7 @@ setActiveByUrl(url: string) {
       case 'tanqueo-admin':
       case 'asociaciones-vehiculos':
       case 'consorcios':
+      case 'solicitudes-demo':
         return `${base} bg-blue-50 text-blue-700 ring-blue-200`;
 
       default:

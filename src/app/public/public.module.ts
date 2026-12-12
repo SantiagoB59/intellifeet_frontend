@@ -15,6 +15,11 @@ import { AlertsComponent } from './pages/landing/sections/alerts/alerts.componen
 import { BenefitsComponent } from './pages/landing/sections/benefits/benefits.component';
 import { FooterComponent } from './pages/landing/sections/footer/footer.component';
 import { SolicitarDemoComponent } from './pages/solicitar-demo/solicitar-demo.component';
+import { PreciosComponent } from './pages/precios/precios.component';
+import { RecursosComponent } from './pages/recursos/recursos.component';
+import { RecursoDetalleComponent } from './pages/recursos/recurso-detalle.component';
+import { PrivacidadComponent } from './pages/privacidad/privacidad.component';
+import { TestimoniosComponent } from './pages/landing/sections/testimonios/testimonios.component';
 import { RouterModule } from '@angular/router';
 
 
@@ -33,6 +38,11 @@ import { RouterModule } from '@angular/router';
     BenefitsComponent,
     FooterComponent,
     SolicitarDemoComponent,
+    PreciosComponent,
+    RecursosComponent,
+    RecursoDetalleComponent,
+    PrivacidadComponent,
+    TestimoniosComponent,
   ],
   imports: [
     CommonModule,

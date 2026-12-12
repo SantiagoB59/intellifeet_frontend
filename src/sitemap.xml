@@ -8,6 +8,36 @@
   <url>
     <loc>https://intellifleet.sbtechgroup.com/solicitar-demo</loc>
     <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://intellifleet.sbtechgroup.com/precios</loc>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://intellifleet.sbtechgroup.com/recursos</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://intellifleet.sbtechgroup.com/recursos/preoperacional-digital</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://intellifleet.sbtechgroup.com/recursos/mantenimiento-flotas</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://intellifleet.sbtechgroup.com/recursos/control-combustible</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://intellifleet.sbtechgroup.com/privacidad</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
 </urlset>

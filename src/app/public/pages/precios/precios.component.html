@@ -1,0 +1,175 @@
+<app-navbar></app-navbar>
+
+<div class="min-h-screen bg-[#030712] text-slate-100">
+
+  <main class="pt-28 pb-20">
+
+    <!-- HERO -->
+    <section class="max-w-4xl mx-auto px-6 text-center">
+
+      <span class="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.18em] text-blue-400 uppercase">
+        <span class="w-7 h-px bg-blue-600"></span>
+        Planes
+        <span class="w-7 h-px bg-blue-600"></span>
+      </span>
+
+      <h1 class="mt-5 text-4xl md:text-5xl font-extrabold leading-tight">
+        Un plan para cada tamaño de flota
+      </h1>
+
+      <p class="mt-5 text-slate-400 text-lg leading-relaxed">
+        Empieza con lo esencial y activa más módulos a medida que crece tu
+        operación. Todos los planes incluyen acompañamiento en la implementación.
+      </p>
+
+    </section>
+
+    <!-- PLANES -->
+    <section class="max-w-6xl mx-auto px-6 mt-14 grid gap-6 md:grid-cols-3">
+
+      <article
+        *ngFor="let plan of planes"
+        class="relative rounded-2xl border p-8 flex flex-col"
+        [ngClass]="plan.destacado
+          ? 'border-blue-500/60 bg-slate-900/80 ring-1 ring-blue-500/20'
+          : 'border-slate-800 bg-slate-900/50'"
+      >
+
+        <span
+          *ngIf="plan.destacado"
+          class="absolute -top-3 left-8 rounded-full bg-blue-600 px-3 py-1 text-[10px] font-bold tracking-wider uppercase text-white"
+        >
+          Recomendado
+        </span>
+
+        <h2 class="text-2xl font-bold">{{ plan.nombre }}</h2>
+
+        <p class="mt-2 text-sm text-slate-400 leading-relaxed">
+          {{ plan.para }}
+        </p>
+
+        <p class="mt-6 text-sm font-semibold text-blue-300">
+          Cotización según tu flota
+        </p>
+
+        <ul class="mt-6 space-y-3 text-sm text-slate-300 flex-1">
+          <li *ngFor="let item of plan.caracteristicas" class="flex gap-3">
+            <i class="fas fa-check-circle text-blue-400 mt-0.5"></i>
+            <span>{{ item }}</span>
+          </li>
+        </ul>
+
+        <a
+          routerLink="/solicitar-demo"
+          class="mt-8 inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-bold transition"
+          [ngClass]="plan.destacado
+            ? 'bg-blue-600 text-white hover:bg-blue-500'
+            : 'border border-slate-700 text-slate-100 hover:border-blue-500 hover:text-blue-300'"
+        >
+          Solicitar cotización
+          <i class="fas fa-arrow-right text-xs"></i>
+        </a>
+
+      </article>
+
+    </section>
+
+    <!-- QUÉ INCLUYE -->
+    <section class="max-w-6xl mx-auto px-6 mt-20">
+
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/40 p-8 md:p-10">
+
+        <h2 class="text-2xl font-bold">Todos los planes incluyen</h2>
+
+        <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+          <div class="flex gap-3">
+            <i class="fas fa-shield-halved text-blue-400 text-lg"></i>
+            <div>
+              <p class="font-semibold">Datos seguros</p>
+              <p class="text-sm text-slate-400">Acceso por usuario y roles.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-3">
+            <i class="fas fa-mobile-screen text-blue-400 text-lg"></i>
+            <div>
+              <p class="font-semibold">Desde cualquier equipo</p>
+              <p class="text-sm text-slate-400">Computador, tablet o celular.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-3">
+            <i class="fas fa-headset text-blue-400 text-lg"></i>
+            <div>
+              <p class="font-semibold">Soporte</p>
+              <p class="text-sm text-slate-400">Acompañamiento en español.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-3">
+            <i class="fas fa-arrows-rotate text-blue-400 text-lg"></i>
+            <div>
+              <p class="font-semibold">Actualizaciones</p>
+              <p class="text-sm text-slate-400">Mejoras continuas incluidas.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- FAQ -->
+    <section class="max-w-3xl mx-auto px-6 mt-20">
+
+      <h2 class="text-2xl font-bold text-center">Preguntas frecuentes</h2>
+
+      <div class="mt-8 space-y-3">
+
+        <details
+          *ngFor="let item of preguntas"
+          class="group rounded-xl border border-slate-800 bg-slate-900/50 px-5 py-4"
+        >
+          <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold">
+            {{ item.pregunta }}
+            <i class="fas fa-chevron-down text-xs text-slate-500 transition group-open:rotate-180"></i>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-slate-400">
+            {{ item.respuesta }}
+          </p>
+        </details>
+
+      </div>
+
+    </section>
+
+    <!-- CTA -->
+    <section class="max-w-4xl mx-auto px-6 mt-20 text-center">
+
+      <div class="rounded-2xl border border-blue-500/30 bg-gradient-to-br from-blue-950/60 to-slate-950 p-10">
+
+        <h2 class="text-2xl md:text-3xl font-bold">
+          ¿Listo para ordenar tu operación?
+        </h2>
+
+        <p class="mt-3 text-slate-400">
+          Cuéntanos cuántos vehículos tienes y qué necesitas controlar.
+          Te respondemos con una propuesta concreta.
+        </p>
+
+        <a
+          routerLink="/solicitar-demo"
+          class="mt-7 inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-bold text-white transition hover:bg-blue-500"
+        >
+          Solicitar demostración
+          <i class="fas fa-arrow-right text-xs"></i>
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+</div>

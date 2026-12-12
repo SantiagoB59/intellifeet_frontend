@@ -286,10 +286,59 @@
            FORM
       ================================================== -->
 
+      <!-- =================================================
+           SOLICITUD ENVIADA
+      ================================================== -->
+
+      <div class="demo-success" *ngIf="enviado">
+
+        <div class="success-icon">
+          <i class="fas fa-check"></i>
+        </div>
+
+        <h3>¡Solicitud recibida!</h3>
+
+        <p>
+          Gracias <strong>{{ formulario.nombre }}</strong>.
+          Nuestro equipo te contactará muy pronto para coordinar la demo.
+        </p>
+
+        <a
+          [href]="whatsappUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="success-whatsapp"
+        >
+          <i class="fab fa-whatsapp"></i>
+          Escribir por WhatsApp
+        </a>
+
+        <a routerLink="/" class="success-back">
+          Volver al inicio
+        </a>
+
+      </div>
+
+
       <form
+        *ngIf="!enviado"
         class="demo-form"
         (ngSubmit)="enviarSolicitud()"
+        novalidate
       >
+
+        <!-- Honeypot: los bots lo llenan, las personas no -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="sitio_web">No completar este campo</label>
+          <input
+            id="sitio_web"
+            name="sitio_web"
+            type="text"
+            [(ngModel)]="sitioWeb"
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
 
 
         <!-- ===============================================
@@ -509,6 +558,19 @@
 
 
         <!-- ===============================================
+             ERROR
+        ================================================ -->
+
+        <div class="form-error" *ngIf="error">
+
+          <i class="fas fa-exclamation-circle"></i>
+
+          <span>{{ error }}</span>
+
+        </div>
+
+
+        <!-- ===============================================
              SUBMIT
         ================================================ -->
 
@@ -556,6 +618,7 @@
           <span>
             Tu información será utilizada únicamente
             para atender tu solicitud.
+            <a routerLink="/privacidad">Política de privacidad</a>.
           </span>
 
         </div>

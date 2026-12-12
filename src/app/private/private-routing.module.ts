@@ -30,6 +30,7 @@ import { ControlDiarioAdminComponent } from './control-diario-admin/control-diar
 import { TanqueoComponent } from './tanqueo/tanqueo.component';
 import { ConsorciosComponent } from './consorcios/consorcios.component';
 import { AsociacionesVehiculosComponent } from './asociaciones-vehiculos/asociaciones-vehiculos.component';
+import { SolicitudesDemoComponent } from './solicitudes-demo/solicitudes-demo.component';
 
 const routes: Routes = [
   {
@@ -62,6 +63,12 @@ const routes: Routes = [
       {path: 'analitica', component: AnaliticaComponent},
       {path: 'control-diario', component: ControlDiarioComponent},
       {path: 'control-diario-admin',component: ControlDiarioAdminComponent},
+      {
+        path: 'solicitudes-demo',
+        component: SolicitudesDemoComponent,
+        canActivate: [RoleGuard],
+        data: { roles: ['admin', 'administrador', 'supervisor'] }
+      },
       {path: 'tanqueo', component: TanqueoComponent},
       {path: 'tanqueo-admin', component: TanqueoComponent},
       {path: 'asociaciones-vehiculos', component: AsociacionesVehiculosComponent},
