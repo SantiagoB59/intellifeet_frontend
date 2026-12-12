@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Área privada: no necesita indexarse
+Disallow: /dashboard
+Disallow: /login
+
+Sitemap: https://intellifleet.sbtechgroup.com/sitemap.xml

@@ -40,6 +40,7 @@ import { ConsorciosComponent } from './consorcios/consorcios.component';
 import { AsociacionesVehiculosComponent } from './asociaciones-vehiculos/asociaciones-vehiculos.component';
 import { AdminNavComponent } from './admin-nav/admin-nav.component';
 import { PaginationModule } from '../shared/pagination/pagination.module';
+import { ArchivoUrlPipe } from '../shared/pipes/archivo-url.pipe';
 
 @NgModule({
   declarations: [
@@ -81,7 +82,8 @@ import { PaginationModule } from '../shared/pagination/pagination.module';
     ReactiveFormsModule,
     FormsModule,
     HttpClientModule,
-    PaginationModule
+    PaginationModule,
+    ArchivoUrlPipe
   ]
 })
 export class PrivateModule { }

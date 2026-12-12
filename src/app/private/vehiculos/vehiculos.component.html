@@ -184,7 +184,7 @@
 
                                 <div class="flex items-center gap-3">
 
-                                    <img *ngIf="v.foto_url" [src]="'https://intellifleet.sbtechgroup.com/'+v.foto_url"
+                                    <img *ngIf="v.foto_url" [src]="v.foto_url | archivoUrl"
                                         class="vehiculo-img">
 
                                     <div *ngIf="!v.foto_url"

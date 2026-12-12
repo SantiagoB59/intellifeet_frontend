@@ -929,9 +929,9 @@
                         <div class="evidence-grid">
 
                             <a *ngFor="let foto of obtenerRespuesta(item.id)?.fotos" class="evidence-link"
-                                [href]="'http://127.0.0.1:5000/' + foto.archivo" target="_blank">
+                                [href]="foto.archivo | archivoUrl" target="_blank">
 
-                                <img [src]="'http://127.0.0.1:5000/' + foto.archivo" alt="Evidencia de inspección"
+                                <img [src]="foto.archivo | archivoUrl" alt="Evidencia de inspección"
                                     class="evidence-image">
 
                             </a>
