@@ -1,0 +1,203 @@
+<div class="parametrizar-sistema-page">
+
+  <div class="page-header">
+    <div>
+      <h1>Parametrizar sistema desde Excel</h1>
+      <p>
+        Cargue los catálogos y los datos iniciales del despliegue: usuarios,
+        vehículos, documentos, planes de mantenimiento, maquinaria,
+        asociaciones y documentos de operadores. No se registra la empresa:
+        cada despliegue es una instalación independiente.
+      </p>
+    </div>
+
+    <div class="header-actions">
+      <a
+        class="btn btn-outline"
+        href="/assets/plantillas/Instructivo_Llenado_Plantilla_IntelliFleet.pdf"
+        target="_blank"
+        rel="noopener"
+      >
+        <i class="fas fa-book-open"></i>
+        Descargar instructivo
+      </a>
+
+      <a
+        class="btn btn-outline"
+        href="/assets/plantillas/Plantilla_Parametrizacion_IntelliFleet.xlsx"
+        download
+      >
+        <i class="fas fa-download"></i>
+        Descargar plantilla
+      </a>
+    </div>
+  </div>
+
+  <div class="aviso">
+    <i class="fas fa-info-circle"></i>
+    <div>
+      <strong>Antes de cargar:</strong>
+      use un archivo por despliegue o cliente. El sistema valida todo antes de
+      guardar: si hay un error, no escribe nada y le muestra la hoja, la fila y
+      la columna que debe corregir.
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <section class="card">
+      <h2>1. Seleccione el archivo</h2>
+
+      <label class="file-drop" [class.file-drop--ready]="archivo">
+        <input
+          type="file"
+          accept=".xlsx,.xlsm"
+          (change)="onFileSelected($event)"
+          [disabled]="enviando"
+        />
+        <i class="fas fa-file-excel"></i>
+        <span class="file-title">
+          {{ archivo ? archivo.name : 'Haga clic para seleccionar el Excel' }}
+        </span>
+        <span class="file-meta">
+          {{ archivo ? tamanoArchivo : 'Formato .xlsx o .xlsm (máx. 15 MB)' }}
+        </span>
+      </label>
+
+      <div class="acciones">
+        <button
+          type="button"
+          class="btn btn-outline"
+          (click)="validar()"
+          [disabled]="!archivo || enviando"
+        >
+          <i class="fas" [ngClass]="validando ? 'fa-spinner fa-spin' : 'fa-check-circle'"></i>
+          {{ validando ? 'Validando...' : 'Validar sin guardar' }}
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-primary"
+          (click)="cargar()"
+          [disabled]="!puedeCargar"
+        >
+          <i class="fas" [ngClass]="cargando ? 'fa-spinner fa-spin' : 'fa-upload'"></i>
+          {{ cargando ? 'Cargando...' : 'Cargar parametrización' }}
+        </button>
+      </div>
+
+      <p class="nota">
+        Recomendación: primero valide, corrija los errores y después cargue.
+        La carga es idempotente: puede repetirla sin duplicar vehículos,
+        usuarios ni documentos.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. Qué debe tener el archivo</h2>
+      <ul class="checklist">
+        <li><i class="fas fa-check"></i> El despliegue ya tiene su empresa/consorcio configurado en la aplicación.</li>
+        <li><i class="fas fa-check"></i> Al menos un usuario con rol <strong>admin</strong>.</li>
+        <li><i class="fas fa-check"></i> Vehículos con placa, tipo y kilometraje actual.</li>
+        <li><i class="fas fa-check"></i> SOAT y tecnomecánica con fecha de vencimiento.</li>
+        <li><i class="fas fa-check"></i> Al menos un ítem de plan por vehículo.</li>
+        <li><i class="fas fa-check"></i> Si hay maquinaria: tipo, horómetro y plan.</li>
+        <li><i class="fas fa-check"></i> Operadores con licencia y examen médico.</li>
+      </ul>
+
+      <div class="tip">
+        <i class="fas fa-lightbulb"></i>
+        <span>
+          Las hojas <strong>96_PLAN_SUGERIDO</strong>,
+          <strong>97_CAMPOS_DISPONIBLES</strong> y
+          <strong>99_EJEMPLOS</strong> son de referencia y no se importan.
+        </span>
+      </div>
+    </section>
+  </div>
+
+  <div class="error-box" *ngIf="mensaje">
+    <i class="fas fa-exclamation-triangle"></i>
+    {{ mensaje }}
+  </div>
+
+  <ng-container *ngIf="resultado as r">
+    <section class="card resultado" [class.resultado--ok]="r.ok" [class.resultado--error]="!r.ok">
+      <div class="resultado-header">
+        <div>
+          <h2>
+            {{ r.simulado ? 'Resultado de la validación' : 'Resultado de la carga' }}
+          </h2>
+          <p *ngIf="r.ok && r.simulado">
+            El archivo está listo. Puede cargarlo con el botón
+            <strong>Cargar parametrización</strong>.
+          </p>
+          <p *ngIf="r.ok && !r.simulado">
+            La parametrización quedó cargada y lista para operar.
+          </p>
+          <p *ngIf="!r.ok">
+            Se encontraron errores. No se guardó ningún dato.
+          </p>
+        </div>
+
+        <div class="chips">
+          <span class="chip" [class.chip--error]="r.total_errores > 0">
+            {{ r.total_errores }} error(es)
+          </span>
+          <span class="chip" [class.chip--warn]="r.total_advertencias > 0">
+            {{ r.total_advertencias }} advertencia(s)
+          </span>
+        </div>
+      </div>
+
+      <div class="errores" *ngIf="r.errores?.length">
+        <h3>Errores que debe corregir</h3>
+        <div class="tabla-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Hoja</th>
+                <th>Fila</th>
+                <th>Columna</th>
+                <th>Mensaje</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let error of r.errores">
+                <td>{{ error.hoja }}</td>
+                <td>{{ error.fila || '-' }}</td>
+                <td>{{ error.columna || '-' }}</td>
+                <td>{{ error.mensaje }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="advertencias" *ngIf="r.advertencias?.length">
+        <h3>Advertencias</h3>
+        <ul>
+          <li *ngFor="let aviso of r.advertencias">
+            <strong>{{ aviso.hoja }}</strong>
+            <span *ngIf="aviso.fila"> · fila {{ aviso.fila }}</span>:
+            {{ aviso.mensaje }}
+          </li>
+        </ul>
+      </div>
+
+      <div class="resumen" *ngIf="resumen.length">
+        <h3>Resumen</h3>
+        <div class="resumen-grid">
+          <div class="resumen-item" *ngFor="let item of resumen">
+            <span class="resumen-label">{{ item.etiqueta }}</span>
+            <span class="resumen-valor">
+              {{ item.creados }} creado(s)
+              <span *ngIf="item.actualizados"> · {{ item.actualizados }} actualizado(s)</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </ng-container>
+</div>
+

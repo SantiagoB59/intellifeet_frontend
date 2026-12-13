@@ -107,6 +107,13 @@ const ADMIN_GROUPS: AdminMenuGroup[] = [
         icon: 'fas fa-building',
         route: '/dashboard/consorcios',
         roles: ['admin', 'administrador', 'supervisor']
+      },
+      {
+        key: 'parametrizacion',
+        label: 'Parametrizar sistema (Excel)',
+        icon: 'fas fa-file-import',
+        route: '/dashboard/parametrizacion',
+        roles: ['admin', 'administrador']
       }
     ]
   },

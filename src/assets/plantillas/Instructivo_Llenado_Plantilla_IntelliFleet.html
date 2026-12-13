@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Instructivo de llenado - Plantilla de parametrizacion IntelliFleet</title>
+<style>
+@page {
+  size: A4;
+  margin: 18mm 16mm 18mm 16mm;
+  @bottom-center {
+    content: "IntelliFleet · Instructivo de llenado · Página " counter(page) " de " counter(pages);
+    font-size: 8pt;
+    color: #64748b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9.5pt;
+  color: #1e293b;
+  line-height: 1.42;
+}
+
+h1 {
+  font-size: 20pt;
+  color: #1f3864;
+  margin: 0 0 6px 0;
+}
+
+h2 {
+  font-size: 14pt;
+  color: #1f3864;
+  margin: 22px 0 8px 0;
+  padding-bottom: 4px;
+  border-bottom: 2px solid #dbe5f1;
+  page-break-after: avoid;
+}
+
+h3 {
+  font-size: 11pt;
+  color: #2f5597;
+  margin: 14px 0 5px 0;
+  page-break-after: avoid;
+}
+
+p { margin: 4px 0 7px 0; }
+
+ul, ol { margin: 4px 0 8px 18px; padding: 0; }
+li { margin: 2px 0; }
+
+.portada {
+  padding: 18mm 14mm 14mm 14mm;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1f3864 0%, #2f5597 100%);
+  color: #ffffff;
+  margin-bottom: 18px;
+}
+
+.portada h1 { color: #ffffff; font-size: 25pt; margin-bottom: 10px; }
+.portada p { color: #dbe5f1; font-size: 11pt; margin: 4px 0; }
+.portada .etiqueta {
+  display: inline-block;
+  background: #ffffff22;
+  border: 1px solid #ffffff55;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 8.5pt;
+  margin-bottom: 12px;
+}
+
+.meta {
+  margin-top: 16px;
+  font-size: 9pt;
+  color: #dbe5f1;
+}
+
+.aviso {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-left: 4px solid #d97706;
+  padding: 9px 11px;
+  border-radius: 6px;
+  margin: 10px 0;
+  color: #78350f;
+}
+
+.aviso strong { color: #92400e; }
+
+.tip {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-left: 4px solid #2563eb;
+  padding: 9px 11px;
+  border-radius: 6px;
+  margin: 10px 0;
+  color: #1e3a8a;
+}
+
+.ok {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-left: 4px solid #16a34a;
+  padding: 9px 11px;
+  border-radius: 6px;
+  margin: 10px 0;
+  color: #14532d;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 14px 0;
+  font-size: 8.4pt;
+  page-break-inside: auto;
+}
+
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+
+th {
+  background: #1f3864;
+  color: #ffffff;
+  text-align: left;
+  padding: 5px 6px;
+  border: 1px solid #1f3864;
+  font-size: 8.2pt;
+}
+
+td {
+  border: 1px solid #dbe5f1;
+  padding: 4px 6px;
+  vertical-align: top;
+}
+
+tr:nth-child(even) td { background: #f8fafc; }
+
+col.c1 { width: 18%; }
+col.c2 { width: 9%; }
+col.c3 { width: 11%; }
+col.c4 { width: 17%; }
+col.c5 { width: 45%; }
+
+.obligatorio { color: #b91c1c; font-weight: bold; }
+.opcional { color: #64748b; }
+
+.codigo {
+  font-family: Consolas, "Courier New", monospace;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 8.2pt;
+}
+
+.paso {
+  display: flex;
+  gap: 8px;
+  margin: 5px 0;
+}
+.paso .num {
+  flex: 0 0 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #2f5597;
+  color: #ffffff;
+  text-align: center;
+  Line-height: 22px;
+  font-size: 8.5pt;
+  font-weight: bold;
+}
+
+.page-break { page-break-before: always; }
+
+.indice {
+  background: #f8fafc;
+  border: 1px solid #dbe5f1;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 10px 0 16px 0;
+}
+
+.indice ol { margin: 4px 0 0 18px; }
+.indice li { margin: 1px 0; }
+
+.firma {
+  margin-top: 24px;
+  font-size: 8pt;
+  color: #64748b;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 8px;
+}
+</style>
+</head>
+<body>
+
+<div class="portada">
+  <div class="etiqueta">DOCUMENTO DE APOYO · VERSIÓN 1.0</div>
+  <h1>Instructivo de llenado</h1>
+  <p><strong>Plantilla de parametrización IntelliFleet</strong></p>
+  <p>Cómo diligenciar el Excel para dejar un despliegue listo para operar.</p>
+  <div class="meta">
+    Archivo: Plantilla_Parametrizacion_IntelliFleet.xlsx<br>
+    Uso: un archivo por despliegue / cliente · sin registro de empresa
+  </div>
+</div>
+<div class="aviso"><strong>Antes de empezar:</strong> cada cliente se despliega en su propia instalación y base de datos. Este Excel <strong>no registra la empresa ni el consorcio</strong>: el despliegue ya es la empresa. El archivo solo carga catálogos y datos iniciales.</div><div class='indice'><strong>Contenido</strong><ol><li>Antes de empezar</li><li>Resumen de hojas</li><li>Catálogos (hojas 02 a 07)</li><li>Datos iniciales (hojas 08 a 19)</li><li>Hojas de referencia (96 a 99)</li><li>Ejemplo completo</li><li>Checklist antes de cargar</li><li>Cómo validar y cargar</li><li>Problemas frecuentes</li><li>Glosario</li></ol></div><div class="page-break"></div><h1>1. Antes de empezar</h1><h2>1.1. Qué es esta plantilla</h2><p>Es el archivo maestro para parametrizar un despliegue de IntelliFleet. Reúne los catálogos del sistema y, si se desea, los datos iniciales del cliente: usuarios, vehículos, documentos, plan de mantenimiento, maquinaria, asociaciones y asignaciones.</p><p>El archivo se puede usar de dos formas:</p><ul><li><strong>Solo parametrización:</strong> diligencie los catálogos (02 a 07) y, si aplica, el plan de mantenimiento (11). Deje vacías las hojas 08 a 19. Ideal para un seed estándar que se repite en todos los despliegues.</li><li><strong>Parametrización + datos iniciales:</strong> además de los catálogos, cargue usuarios, vehículos, documentos, planes por activo, maquinaria y asignaciones del cliente.</li></ul><h2>1.2. Reglas generales</h2><table><thead><tr><th>Tema</th><th>Regla</th></tr></thead><tbody><tr><td>Un archivo por despliegue</td><td>No mezcle dos clientes en el mismo archivo ni en la misma base de datos.</td></tr><tr><td>Encabezados</td><td>No cambie el nombre de las hojas ni el orden de las columnas. No inserte filas encima de la fila 1.</td></tr><tr><td>Obligatorio</td><td>Los encabezados con <strong>*</strong> y fondo azul oscuro son obligatorios.</td></tr><tr><td>Opcional</td><td>Los encabezados con fondo azul claro pueden quedar vacíos.</td></tr><tr><td>Filas</td><td>Un registro por fila. No deje filas en blanco en medio de los datos.</td></tr><tr><td>Fechas</td><td>Formato <span class='codigo'>AAAA-MM-DD</span>. Ejemplo: <span class='codigo'>2026-12-31</span>. Excel también acepta fechas reales.</td></tr><tr><td>Sí / No</td><td>Escriba <span class='codigo'>SI</span> o <span class='codigo'>NO</span>. También se aceptan 1/0, TRUE/FALSE y X.</td></tr><tr><td>Números</td><td>Solo el número, sin símbolos de peso ni texto. Ejemplo: <span class='codigo'>120450</span>, no <span class='codigo'>$120.450</span>.</td></tr><tr><td>Placas</td><td>Mayúsculas, sin espacios ni puntos. Ejemplo: <span class='codigo'>ABC123</span>.</td></tr><tr><td>Códigos</td><td>Los códigos de maquinaria y las claves de plan deben ser únicos.</td></tr><tr><td>Catálogos</td><td>Vienen precargados con los valores base. Para agregar uno nuevo, escriba al final y marque ORIGEN como NUEVO.</td></tr><tr><td>Filas base</td><td>No borre las filas base de los catálogos: el sistema las usa para validar.</td></tr><tr><td>Contraseñas</td><td>El archivo contiene contraseñas. Trátelo como confidencial y bórrelo después de la carga.</td></tr></tbody></table><h2>1.3. Orden recomendado</h2><ol><li>Revise los catálogos 02 a 07.</li><li>Cree al menos un usuario administrador en 08_USUARIOS.</li><li>Registre vehículos en 09_VEHICULOS y sus documentos en 10_DOCUMENTOS_VEHICULO.</li><li>Defina el plan en 11_PLAN_ITEMS y asígnelo en 12_PLAN_VEHICULOS.</li><li>Si hay maquinaria: 13_MAQUINARIA, 14_DOCUMENTOS_MAQUINARIA y 15_PLAN_MAQUINARIA.</li><li>Registre asociaciones en 16_ASOCIACIONES y asignaciones en 17_ASIGNACIONES.</li><li>Cargue documentos de operadores en 18_DOCUMENTOS_USUARIO y campos especiales en 19_CAMPOS_ESPECIALES.</li><li>Revise el tablero 01_RESUMEN.</li><li>Valide y cargue el archivo.</li></ol><div class="page-break"></div><h1>2. Resumen de hojas</h1><table><thead><tr><th>Hoja</th><th>Para qué sirve</th><th>¿Cuándo se llena?</th></tr></thead><tbody><tr><td>00_INSTRUCCIONES</td><td>Guía rápida dentro del Excel.</td><td>Solo lectura.</td></tr><tr><td>01_RESUMEN</td><td>Tablero de conteo y checklist.</td><td>Se actualiza solo. PENDIENTE indica hoja vacía; no bloquea la carga.</td></tr><tr><td>02_TIPOS_VEHICULO</td><td>Catálogo de tipos de vehículo.</td><td>Si el cliente tiene tipos diferentes a los base.</td></tr><tr><td>03_TIPOS_MAQUINARIA</td><td>Catálogo de tipos de maquinaria.</td><td>Si el cliente tiene tipos diferentes a los base.</td></tr><tr><td>04_SISTEMAS</td><td>Sistemas para clasificar los mantenimientos.</td><td>Si necesita sistemas adicionales.</td></tr><tr><td>05_TIPOS_OPERADOR</td><td>Tipos de operador.</td><td>Si el cliente tiene tipos diferentes a los base.</td></tr><tr><td>06_DOCS_VEHICULO_TIPO</td><td>Tipos de documento del vehículo.</td><td>Si necesita documentos adicionales a SOAT, tecnomecánica, póliza o tarjeta de operación.</td></tr><tr><td>07_DOCS_USUARIO_TIPO</td><td>Tipos de documento del operador.</td><td>Si necesita documentos adicionales a licencia, examen médico o curso.</td></tr><tr><td>08_USUARIOS</td><td>Usuarios y roles.</td><td>Si desea cargar usuarios iniciales.</td></tr><tr><td>09_VEHICULOS</td><td>Flota inicial.</td><td>Si el cliente ya tiene vehículos.</td></tr><tr><td>10_DOCUMENTOS_VEHICULO</td><td>SOAT, tecnomecánica y otros documentos.</td><td>Si cargó vehículos.</td></tr><tr><td>11_PLAN_ITEMS</td><td>Catálogo de mantenimientos del plan.</td><td>Siempre que quiera programar mantenimientos.</td></tr><tr><td>12_PLAN_VEHICULOS</td><td>Asignación del plan a cada vehículo.</td><td>Si cargó vehículos y plan.</td></tr><tr><td>13_MAQUINARIA</td><td>Maquinaria inicial.</td><td>Si el cliente tiene maquinaria.</td></tr><tr><td>14_DOCUMENTOS_MAQUINARIA</td><td>Documentos de la maquinaria.</td><td>Si cargó maquinaria.</td></tr><tr><td>15_PLAN_MAQUINARIA</td><td>Asignación del plan a cada máquina.</td><td>Si cargó maquinaria y plan.</td></tr><tr><td>16_ASOCIACIONES</td><td>Cabezote / remolque o cama.</td><td>Si el cliente opera con remolques.</td></tr><tr><td>17_ASIGNACIONES</td><td>Operador asignado a un activo.</td><td>Si desea cargar asignaciones iniciales.</td></tr><tr><td>18_DOCUMENTOS_USUARIO</td><td>Licencia, examen médico y curso.</td><td>Si cargó operadores.</td></tr><tr><td>19_CAMPOS_ESPECIALES</td><td>Certificados especiales por tipo de vehículo.</td><td>Si aplica (carrotanque, volqueta, tractomula, etc.).</td></tr></tbody></table><div class="tip">Las hojas 08 a 19 son <strong>opcionales</strong>. Si el despliegue solo necesita catálogos y plan, déjelas vacías. El importador no exige vehículos, maquinaria ni usuarios nuevos.</div><div class="page-break"></div><h1>3. Catálogos (hojas 02 a 07)</h1><p>Los catálogos ya vienen precargados con los valores base del sistema. Revíselos y agregue al final solo lo que haga falta. Marque ORIGEN como <span class='codigo'>NUEVO</span> en las filas que agregue.</p><h2>02. TIPOS_VEHICULO</h2>
+<p><strong>Para qué sirve:</strong> Definir los tipos de vehículo que se usarán en la flota y en las inspecciones.</p>
+<p><strong>Cuándo llenarla:</strong> Revise los 10 tipos base. Agregue uno nuevo solo si el cliente tiene un tipo que no está en la lista.</p>
+<h3>Columnas</h3>
+<table><thead><tr><th>Columna</th><th>Obligatoria</th><th>Tipo</th><th>Ejemplo</th><th>Regla / observación</th></tr></thead><tbody><tr><td>NOMBRE</td><td><span class="obligatorio">Sí</span></td><td>Texto</td><td>Volqueta</td><td>Único. Debe coincidir exactamente con el usado en 09_VEHICULOS.</td></tr><tr><td>CODIGO</td><td><span class="opcional">No</span></td><td>Texto</td><td>VOLQUETA</td><td>Código corto en mayúsculas. Si se deja vacío, el sistema lo genera.</td></tr><tr><td>ES_AUTOMOTOR</td><td><span class="opcional">No</span></td><td>SI/NO</td><td>SI</td><td>SI para cabezotes, tractomulas, camiones y camionetas. NO para remolques, camas y tanques.</td></tr><tr><td>DESCRIPCION</td><td><span class="opcional">No</span></td><td>Texto</td><td>Vehículo para transporte de material</td><td>Uso interno.</td></tr><tr><td>ACTIVO</td><td><span class="opcional">No</span></td><td>SI/NO</td><td>SI</td><td>SI para que esté disponible.</td></tr><tr><td>ORIGEN</td><td><span class="opcional">No</span></td><td>BASE/NUEVO</td><td>BASE</td><td>BASE para los valores del sistema. NUEVO para los que agregue usted.</td></tr></tbody></table>
+<h3>Ejemplo</h3>
+<table><thead><tr><th>Columna</th><th>Valor de ejemplo</th></tr></thead><tbody><tr><td>NOMBRE</td><td>Volqueta</td></tr><tr><td>CODIGO</td><td>VOLQUETA</td></tr><tr><td>ES_AUTOMOTOR</td><td><span class="obligatorio">Sí</span></td></tr><tr><td>DESCRIPCION</td><td>Volqueta de 7 m³</td></tr><tr><td>ACTIVO</td><td><span class="obligatorio">Sí</span></td></tr><tr><td>ORIGEN</td><td>BASE</td></tr></tbody></table>
+<h3>Reglas de la hoja</h3>
+<ul><li>Si agrega un tipo nuevo, cree también su plantilla de inspección preoperacional en la aplicación.</li><li>No cambie ES_AUTOMOTOR de un tipo que ya tiene vehículos: afecta asociaciones y kilometraje de remolques.</li><li>No borre los tipos base.</li></ul><h2>03. TIPOS_MAQUINARIA</h2>
+<p><strong>Para qué sirve:</strong> Definir los tipos de maquinaria que se usarán en el plan y las inspecciones.</p>
+<p><strong>Cuándo llenarla:</strong> Revise los 6 tipos base. Agregue uno nuevo si el cliente tiene un equipo que no está en la lista.</p>
+<h3>Columnas</h3>
+<table><thead><tr><th>Columna</th><th>Obligatoria</th><th>Tipo</th><th>Ejemplo</th><th>Regla / observación</th></tr></thead><tbody><tr><td>NOMBRE</td><td><span class="obligatorio">Sí</span></td><td>Texto</td><td>Excavadora</td><td>Único. Debe coincidir con 13_MAQUINARIA.</td></tr><tr><td>ACTIVO</td><td><span class="opcional">No</span></td><td>SI/NO</td><td>SI</td><td>SI para disponible.</td></tr><tr><td>ORIGEN</td><td><span class="opcional">No</span></td><td>BASE/NUEVO</td><td>BASE</td><td>BASE o NUEVO.</td></tr></tbody></table>
+<h3>Ejemplo</h3>
+<table><thead><tr><th>Columna</th><th>Valor de ejemplo</th></tr></thead><tbody><tr><td>NOMBRE</td><td>Excavadora</td></tr><tr><td>ACTIVO</td><td><span class="obligatorio">Sí</span></td></tr><tr><td>ORIGEN</td><td>BASE</td></tr></tbody></table>
+<h3>Reglas de la hoja</h3>
+<ul><li>Si agrega un tipo nuevo, cree su plantilla de inspección preoperacional en la aplicación.</li><li>No borre los tipos base.</li></ul><h2>04. SISTEMAS</h2>
+<p><strong>Para qué sirve:</strong> Clasificar los mantenimientos por sistema del vehículo o maquinaria.</p>
+<p><strong>Cuándo llenarla:</strong> Revise los 12 sistemas base. Agregue uno nuevo solo si el plan lo requiere.</p>
+<h3>Columnas</h3>
+<table><thead><tr><th>Columna</th><th>Obligatoria</th><th>Tipo</th><th>Ejemplo</th><th>Regla / observación</th></tr></thead><tbody><tr><td>NOMBRE</td><td><span class="obligatorio">Sí</span></td><td>Texto</td><td>SISTEMA DE LUBRICACION</td><td>Único. Debe coincidir con 11_PLAN_ITEMS.</td></tr><tr><td>ACTIVO</td><td><span class="opcional">No</span></td><td>SI/NO</td><td>SI</td><td>SI para disponible.</td></tr><tr><td>ORIGEN</td><td><span class="opcional">No</span></td><td>BASE/NUEVO</td><td>BASE</td><td>BASE o NUEVO.</td></tr></tbody></table>
+<h3>Ejemplo</h3>
+<table><thead><tr><th>Columna</th><th>Valor de ejemplo</th></tr></thead><tbody><tr><td>NOMBRE</td><td>SISTEMA DE LUBRICACION</td></tr><tr><td>ACTIVO</td><td><span class="obligatorio">Sí</span></td></tr><tr><td>ORIGEN</td><td>BASE</td></tr></tbody></table>
+<h3>Reglas de la hoja</h3>
+<ul><li>Los sistemas base cubren lubricación, combustible, eléctrico, frenos, refrigeración, transmisión, dirección, motor, suspensión, escape, llantas y carrocería.</li><li>No borre los sistemas base.</li></ul><h2>05. TIPOS_OPERADOR</h2>
+<p><strong>Para qué sirve:</strong> Clasificar a los operadores para asociarles documentos y activos.</p>
+<p><strong>Cuándo llenarla:</strong> Revise los 4 tipos base. Agregue uno nuevo si el cliente tiene un tipo de operador diferente.</p>
+<h3>Columnas</h3>
+<table><thead><tr><th>Columna</th><th>Obligatoria</th><th>Tipo</th><th>Ejemplo</th><th>Regla / observación</th></tr></thead><tbody><tr><td>NOMBRE</td><td><span class="obligatorio">Sí</span></td><td>Texto</td><td>OPERADOR DE VOLQUETA</td><td>Único. Se usa en 08_USUARIOS.</td></tr><tr><td>ACTIVO</td><td><span class="opcional">No</span></td><td>SI/NO</td><td>SI</td><td>SI para disponible.</td></tr><tr><td>ORIGEN</td><td><span class="opcional">No</span></td><td>BASE/NUEVO</td><td>BASE</td><td>BASE o NUEVO.</td></tr></tbody></table>
+<h3>Ejemplo</h3>
+<table><thead><tr><th>Columna</th><th>Valor de ejemplo</th></tr></thead><tbody><tr><td>NOMBRE</td><td>OPERADOR DE VOLQUETA</td></tr><tr><td>ACTIVO</td><td><span class="obligatorio">Sí</span></td></tr><tr><td>ORIGEN</td><td>BASE</td></tr></tbody></table>
+<h3>Reglas de la hoja</h3>
+<ul><li>Si agrega un tipo de operador nuevo, cargue los documentos de cada operador en 18_DOCUMENTOS_USUARIO.</li><li>El sistema no crea automáticamente los requisitos documentales de un tipo nuevo.</li></ul><h2>06. DOCS_VEHICULO_TIPO</h2>
+<p><strong>Para qué sirve:</strong> Definir los documentos que se controlan por vehículo y por maquinaria.</p>
+<p><strong>Cuándo llenarla:</strong> Revise los 4 documentos base. Agregue uno nuevo si el cliente controla otros documentos.</p>
+<h3>Columnas</h3>
+<table><thead><tr><th>Columna</th><th>Obligatoria</th><th>Tipo</th><th>Ejemplo</th><th>Regla / observación</th></tr></thead><tbody><tr><td>NOMBRE</td><td><span class="obligatorio">Sí</span></td><td>Texto</td><td>SOAT</td><td>Único. Se usa en 10_DOCUMENTOS_VEHICULO y 14_DOCUMENTOS_MAQUINARIA.</td></tr><tr><td>REQUIERE_NUMERO</td><td><span class="opcional">No</span></td><td>SI/NO</td><td>SI</td><td>SI si el documento debe tener número.</td></tr><tr><td>ACTIVO</td><td><span class="opcional">No</span></td><td>SI/NO</td><td>SI</td><td>SI para disponible.</td></tr><tr><td>ORIGEN</td><td><span class="opcional">No</span></td><td>BASE/NUEVO</td><td>BASE</td><td>BASE o NUEVO.</td></tr></tbody></table>
+<h3>Ejemplo</h3>
+<table><thead><tr><th>Columna</th><th>Valor de ejemplo</th></tr></thead><tbody><tr><td>NOMBRE</td><td>SOAT</td></tr><tr><td>REQUIERE_NUMERO</td><td><span class="obligatorio">Sí</span></td></tr><tr><td>ACTIVO</td><td><span class="obligatorio">Sí</span></td></tr><tr><td>ORIGEN</td><td>BASE</td></tr></tbody></table>
+<h3>Reglas de la hoja</h3>
+<ul><li>Los documentos base son SOAT, TECNOMECANICA, POLIZA y TARJETA_OPERACION.</li><li>Puede agregar, por ejemplo, EXTINTOR, REVISION_GASES o CERTIFICADO_TERCERO.</li><li>Los documentos con fecha de vencimiento generan alertas 15 días antes.</li></ul><h2>07. DOCS_USUARIO_TIPO</h2>
+<p><strong>Para qué sirve:</strong> Definir los documentos que se controlan por operador.</p>
+<p><strong>Cuándo llenarla:</strong> Revise los 3 documentos base. Agregue uno nuevo si el cliente controla otros.</p>
+<h3>Columnas</h3>
+<table><thead><tr><th>Columna</th><th>Obligatoria</th><th>Tipo</th><th>Ejemplo</th><th>Regla / observación</th></tr></thead><tbody><tr><td>NOMBRE</td><td><span class="obligatorio">Sí</span></td><td>Texto</td><td>LICENCIA_CONDUCCION</td><td>Único. Se usa en 18_DOCUMENTOS_USUARIO.</td></tr><tr><td>OBLIGATORIO</td><td><span class="opcional">No</span></td><td>SI/NO</td><td>SI</td><td>SI si todo operador debe tenerlo.</td></tr><tr><td>ACTIVO</td><td><span class="opcional">No</span></td><td>SI/NO</td><td>SI</td><td>SI para disponible.</td></tr><tr><td>ORIGEN</td><td><span class="opcional">No</span></td><td>BASE/NUEVO</td><td>BASE</td><td>BASE o NUEVO.</td></tr></tbody></table>
+<h3>Ejemplo</h3>
+<table><thead><tr><th>Columna</th><th>Valor de ejemplo</th></tr></thead><tbody><tr><td>NOMBRE</td><td>LICENCIA_CONDUCCION</td></tr><tr><td>OBLIGATORIO</td><td><span class="obligatorio">Sí</span></td></tr><tr><td>ACTIVO</td><td><span class="obligatorio">Sí</span></td></tr><tr><td>ORIGEN</td><td>BASE</td></tr></tbody></table>
+<h3>Reglas de la hoja</h3>
+<ul><li>Los documentos base son licencia de conducción, examen médico y curso de manejo defensivo.</li><li>Los documentos con fecha de vencimiento generan alertas 15 días antes.</li></ul><div class="page-break"></div><h1>4. Datos iniciales (hojas 08 a 19)</h1><div class="tip">Estas hojas son opcionales. Si solo va a parametrizar catálogos y plan, déjelas vacías. Si las llena, respete las relaciones: primero usuarios, luego vehículos, después documentos y planes.</div><h2>08. USUARIOS</h2>
+<p><strong>Para qué sirve:</strong> Crear los usuarios iniciales del despliegue y asignarles rol.</p>
+<p><strong>Cuándo llenarla:</strong> Siempre que quiera cargar usuarios. Si no la llena, se conserva el administrador inicial del despliegue.</p>
+<h3>Columnas</h3>
+<table><thead><tr><th>Columna</th><th>Obligatoria</th><th>Tipo</th><th>Ejemplo</th><th>Regla / observación</th></tr></thead><tbody><tr><td>NOMBRE_COMPLETO</td><td><span class="obligatorio">Sí</span></td><td>Texto</td><td>Juan Pérez</td><td>Nombre y apellido.</td></tr><tr><td>USUARIO</td><td><span class="obligatorio">Sí</span></td><td>Texto</td><td>jperez</td><td>Único. 3 a 50 caracteres: letras, números, punto, guion o guion bajo.</td></tr><tr><td>EMAIL</td><td><span class="opcional">No</span></td><td>Email</td><td>jperez@empresa.com</td><td>Único si se informa.</td></tr><tr><td>ROL</td><td><span class="obligatorio">Sí</span></td><td>Lista</td><td>admin</td><td>admin, supervisor, operador o mecanico.</td></tr><tr><td>TIPO_OPERADOR</td><td><span class="opcional">No</span></td><td>Lista</td><td>OPERADOR DE VOLQUETA</td><td>Obligatorio para rol operador. Debe existir en 05_TIPOS_OPERADOR.</td></tr><tr><td>TELEFONO</td><td><span class="opcional">No</span></td><td>Texto</td><td>3001234567</td><td>Celular de contacto.</td></tr><tr><td>PASSWORD</td><td><span class="obligatorio">Sí</span></td><td>Texto</td><td>Cambiar123</td><td>Obligatoria para usuario nuevo. En uno existente, vacía = conservar. Mínimo 5 caracteres; recomendado 8+.</td></tr><tr><td>ACTIVO</td><td><span class="opcional">No</span></td><td>SI/NO</td><td>SI</td><td>SI para permitir ingreso.</td></tr></tbody></table>
+<h3>Ejemplo</h3>
+<table><thead><tr><th>Columna</th><th>Valor de ejemplo</th></tr></thead><tbody><tr><td>NOMBRE_COMPLETO</td><td>Juan Pérez</td></tr><tr><td>USUARIO</td><td>jperez</td></tr><tr><td>EMAIL</td><td>jperez@empresa.com</td></tr><tr><td>ROL</td><td>admin</td></tr><tr><td>TIPO_OPERADOR</td><td></td></tr><tr><td>TELEFONO</td><td>3001234567</td></tr><tr><td>PASSWORD</td><td>Cambiar123</td></tr><tr><td>ACTIVO</td><td><span class="obligatorio">Sí</span></td></tr></tbody></table>
+<h3>Reglas de la hoja</h3>
+<ul><li>Debe existir al menos un admin en el archivo o en la base. Si no, la carga se rechaza.</li><li>Una fila por usuario. No repita USUARIO ni EMAIL.</li><li>Para operadores, el TIPO_OPERADOR es obligatorio.</li><li>Si no carga usuarios, cambie la contraseña del administrador inicial después del despliegue.</li></ul><h2>09. VEHICULOS</h2>
+<p><strong>Para qué sirve:</strong> Registrar la flota inicial y su kilometraje actual.</p>
+<p><strong>Cuándo llenarla:</strong> Si el cliente ya tiene vehículos. Si no, deje la hoja vacía.</p>
+<h3>Columnas</h3>
+<table><thead><tr><th>Columna</th><th>Obligatoria</th><th>Tipo</th><th>Ejemplo</th><th>Regla / observación</th></tr></thead><tbody><tr><td>PLACA</td><td><span class="obligatorio">Sí</span></td><td>Texto</td><td>ABC123</td><td>Única. Mayúsculas, sin espacios ni puntos.</td></tr><tr><td>TIPO_VEHICULO</td><td><span class="obligatorio">Sí</span></td><td>Lista</td><td>Volqueta</td><td>Debe existir en 02_TIPOS_VEHICULO.</td></tr><tr><td>MARCA</td><td><span class="opcional">No</span></td><td>Texto</td><td>Chevrolet</td><td>Marca del vehículo.</td></tr><tr><td>LINEA</td><td><span class="opcional">No</span></td><td>Texto</td><td>NPR</td><td>Línea o referencia.</td></tr><tr><td>MODELO</td><td><span class="opcional">No</span></td><td>Texto</td><td>2020</td><td>Año o modelo.</td></tr><tr><td>COLOR</td><td><span class="opcional">No</span></td><td>Texto</td><td>Blanco</td><td>Color.</td></tr><tr><td>VIN</td><td><span class="opcional">No</span></td><td>Texto</td><td></td><td>Número VIN si aplica.</td></tr><tr><td>NUMERO_CHASIS</td><td><span class="opcional">No</span></td><td>Texto</td><td>CH123456</td><td>Número de chasis.</td></tr><tr><td>NUMERO_MOTOR</td><td><span class="opcional">No</span></td><td>Texto</td><td>M987654</td><td>Número de motor.</td></tr><tr><td>PROPIETARIO</td><td><span class="opcional">No</span></td><td>Texto</td><td>Transportes El Progreso</td><td>Nombre o razón social.</td></tr><tr><td>CC_PROPIETARIO</td><td><span class="opcional">No</span></td><td>Texto</td><td>900123456</td><td>NIT o cédula.</td></tr><tr><td>CONDUCTOR</td><td><span class="opcional">No</span></td><td>Texto</td><td>Carlos Ruiz</td><td>Conductor base, si aplica.</td></tr><tr><td>CC_CONDUCTOR</td><td><span class="opcional">No</span></td><td>Texto</td><td>12345678</td><td>Cédula del conductor.</td></tr><tr><td>SERVICIO</td><td><span class="opcional">No</span></td><td>Texto</td><td>CARGA</td><td>CARGA, PASAJEROS, PARTICULAR, etc.</td></tr><tr><td>KM_ACTUAL</td><td><span class="obligatorio">Sí</span></td><td>Número</td><td>85000</td><td>Kilometraje actual del odómetro. Entero mayor o igual a 0. Para remolques puede ser 0.</td></tr><tr><td>GPS_ID</td><td><span class="opcional">No</span></td><td>Texto</td><td>GPS-001</td><td>Identificador del GPS si lo tiene.</td></tr><tr><td>TIENE_GPS</td><td><span class="opcional">No</span></td><td>SI/NO</td><td>SI</td><td>SI o NO. Si se deja vacío y hay GPS_ID, se asume SI.</td></tr><tr><td>ESTADO</td><td><span class="opcional">No</span></td><td>Lista</td><td>OPERATIVO</td><td>OPERATIVO, TALLER o INACTIVO.</td></tr><tr><td>ACTIVO</td><td><span class="opcional">No</span></td><td>SI/NO</td><td>SI</td><td>SI para que aparezca en la operación.</td></tr><tr><td>NOTAS</td><td><span class="opcional">No</span></td><td>Texto</td><td></td><td>Observaciones.</td></tr><tr><td>FOTO_URL</td><td><span class="opcional">No</span></td><td>URL</td><td></td><td>Ruta o enlace de la foto.</td></tr><tr><td>TARJETA_REGISTRO</td><td><span class="opcional">No</span></td><td>URL</td><td></td><td>Ruta o enlace del archivo.</td></tr><tr><td>FICHA_TECNICA</td><td><span class="opcional">No</span></td><td>URL</td><td></td><td>Ruta o enlace del archivo.</td></tr></tbody></table>
+<h3>Ejemplo</h3>
+<table><thead><tr><th>Columna</th><th>Valor de ejemplo</th></tr></thead><tbody><tr><td>PLACA</td><td>ABC123</td></tr><tr><td>TIPO_VEHICULO</td><td>Volqueta</td></tr><tr><td>MARCA</td><td>Chevrolet</td></tr><tr><td>LINEA</td><td>NPR</td></tr><tr><td>MODELO</td><td>2020</td></tr><tr><td>COLOR</td><td>Blanco</td></tr><tr><td>KM_ACTUAL</td><td>85000</td></tr><tr><td>GPS_ID</td><td>GPS-001</td></tr><tr><td>TIENE_GPS</td><td><span class="obligatorio">Sí</span></td></tr><tr><td>ESTADO</td><td>OPERATIVO</td></tr><tr><td>ACTIVO</td><td><span class="obligatorio">Sí</span></td></tr></tbody></table>
+<h3>Reglas de la hoja</h3>
+<ul><li>Una fila por placa. No repita placas.</li><li>KM_ACTUAL es el kilometraje de hoy. El plan lo usa como base si no se informa ULTIMO_KM.</li><li>Los remolques, camas y tanques deben tener un tipo con ES_AUTOMOTOR = NO.</li><li>Si el vehículo tiene GPS, complete GPS_ID y TIENE_GPS = SI.</li></ul><h2>10. DOCUMENTOS_VEHICULO</h2>
+<p><strong>Para qué sirve:</strong> Cargar SOAT, tecnomecánica y otros documentos de cada vehículo.</p>
+<p><strong>Cuándo llenarla:</strong> Si cargó vehículos. Es la fuente de las alertas de documentos.</p>
+<h3>Columnas</h3>
+<table><thead><tr><th>Columna</th><th>Obligatoria</th><th>Tipo</th><th>Ejemplo</th><th>Regla / observación</th></tr></thead><tbody><tr><td>PLACA</td><td><span class="obligatorio">Sí</span></td><td>Lista</td><td>ABC123</td><td>Debe existir en 09_VEHICULOS.</td></tr><tr><td>TIPO_DOCUMENTO</td><td><span class="obligatorio">Sí</span></td><td>Lista</td><td>SOAT</td><td>Debe existir en 06_DOCS_VEHICULO_TIPO.</td></tr><tr><td>NUMERO</td><td><span class="opcional">No</span></td><td>Texto</td><td>POL-123</td><td>Número del documento.</td></tr><tr><td>FECHA_EXPEDICION</td><td><span class="opcional">No</span></td><td>Fecha</td><td>2025-01-01</td><td>Fecha de expedición (AAAA-MM-DD).</td></tr><tr><td>FECHA_VENCIMIENTO</td><td><span class="obligatorio">Sí</span></td><td>Fecha</td><td>2026-12-31</td><td>Fecha de vencimiento. Genera alertas 15 días antes.</td></tr><tr><td>ARCHIVO_URL</td><td><span class="opcional">No</span></td><td>URL</td><td></td><td>Ruta o enlace del soporte.</td></tr></tbody></table>
+<h3>Ejemplo</h3>
+<table><thead><tr><th>Columna</th><th>Valor de ejemplo</th></tr></thead><tbody><tr><td>PLACA</td><td>ABC123</td></tr><tr><td>TIPO_DOCUMENTO</td><td>SOAT</td></tr><tr><td>NUMERO</td><td>POL-123</td></tr><tr><td>FECHA_EXPEDICION</td><td>2025-01-01</td></tr><tr><td>FECHA_VENCIMIENTO</td><td>2026-12-31</td></tr><tr><td>ARCHIVO_URL</td><td></td></tr></tbody></table>
+<h3>Reglas de la hoja</h3>
+<ul><li>Una fila por placa + tipo de documento.</li><li>Para vehículos automotores cargue al menos SOAT y TECNOMECANICA.</li><li>Si el documento ya está vencido, se carga igual; el motor de alertas lo marcará como crítico.</li></ul><div class="page-break"></div><h1>5. Plan de mantenimiento</h1><p>El plan se compone de dos partes: el catálogo de ítems (11_PLAN_ITEMS) y la asignación a cada activo (12_PLAN_VEHICULOS y 15_PLAN_MAQUINARIA). El sistema calcula el próximo mantenimiento y genera alertas.</p><h2>11. PLAN_ITEMS</h2>
+<p><strong>Para qué sirve:</strong> Definir los mantenimientos que se van a programar y controlar.</p>
+<p><strong>Cuándo llenarla:</strong> Siempre que quiera programar mantenimientos. Es la base de las alertas.</p>
+<h3>Columnas</h3>
+<table><thead><tr><th>Columna</th><th>Obligatoria</th><th>Tipo</th><th>Ejemplo</th><th>Regla / observación</th></tr></thead><tbody><tr><td>CLAVE</td><td><span class="obligatorio">Sí</span></td><td>Texto</td><td>ACEITE-15K</td><td>Código interno único en el archivo. Se usa en 12 y 15.</td></tr><tr><td>NOMBRE</td><td><span class="obligatorio">Sí</span></td><td>Texto</td><td>Cambio de aceite de motor y filtro</td><td>Nombre del mantenimiento.</td></tr><tr><td>SISTEMA</td><td><span class="obligatorio">Sí</span></td><td>Lista</td><td>SISTEMA DE LUBRICACION</td><td>Debe existir en 04_SISTEMAS.</td></tr><tr><td>TIPO_ACTIVO</td><td><span class="obligatorio">Sí</span></td><td>Lista</td><td>VEHICULO</td><td>VEHICULO o MAQUINARIA.</td></tr><tr><td>TIPO_VEHICULO</td><td><span class="opcional">No</span></td><td>Lista</td><td>Volqueta</td><td>Si se deja vacío, aplica a todos los tipos de vehículo.</td></tr><tr><td>TIPO_MAQUINARIA</td><td><span class="opcional">No</span></td><td>Lista</td><td>Excavadora</td><td>Si se deja vacío, aplica a todos los tipos de maquinaria.</td></tr><tr><td>TIPO_MANTENIMIENTO</td><td><span class="opcional">No</span></td><td>Lista</td><td>PREVENTIVO</td><td>PREVENTIVO, INSPECCION o CORRECTIVO.</td></tr><tr><td>TIPO_CONTROL</td><td><span class="obligatorio">Sí</span></td><td>Lista</td><td>KM</td><td>KM o DIAS para vehículos; HORAS para maquinaria.</td></tr><tr><td>FRECUENCIA_VALOR</td><td><span class="opcional">No</span></td><td>Número</td><td>15000</td><td>Cada cuántos km, días u horas. Obligatorio para preventivos e inspecciones. No aplica a correctivos.</td></tr><tr><td>ALERTA_VALOR</td><td><span class="opcional">No</span></td><td>Número</td><td>2000</td><td>Cuánto antes avisar. Si se deja vacío, se usa el 10% de la frecuencia.</td></tr><tr><td>OBLIGATORIO</td><td><span class="opcional">No</span></td><td>SI/NO</td><td>SI</td><td>SI o NO.</td></tr><tr><td>ACTIVO</td><td><span class="opcional">No</span></td><td>SI/NO</td><td>SI</td><td>SI para que genere programación.</td></tr><tr><td>DESCRIPCION</td><td><span class="opcional">No</span></td><td>Texto</td><td>Aceite y filtro según fabricante</td><td>Detalle o instrucciones.</td></tr></tbody></table>
+<h3>Ejemplo</h3>
+<table><thead><tr><th>Columna</th><th>Valor de ejemplo</th></tr></thead><tbody><tr><td>CLAVE</td><td>ACEITE-15K</td></tr><tr><td>NOMBRE</td><td>Cambio de aceite de motor y filtro</td></tr><tr><td>SISTEMA</td><td>SISTEMA DE LUBRICACION</td></tr><tr><td>TIPO_ACTIVO</td><td>VEHICULO</td></tr><tr><td>TIPO_VEHICULO</td><td></td></tr><tr><td>TIPO_MANTENIMIENTO</td><td>PREVENTIVO</td></tr><tr><td>TIPO_CONTROL</td><td>KM</td></tr><tr><td>FRECUENCIA_VALOR</td><td>15000</td></tr><tr><td>ALERTA_VALOR</td><td>2000</td></tr><tr><td>OBLIGATORIO</td><td><span class="obligatorio">Sí</span></td></tr><tr><td>ACTIVO</td><td><span class="obligatorio">Sí</span></td></tr></tbody></table>
+<h3>Reglas de la hoja</h3>
+<ul><li>No repita la misma CLAVE.</li><li>No repita el mismo NOMBRE con el mismo TIPO_ACTIVO y el mismo filtro de tipo de activo.</li><li>Para vehículos use KM o DIAS. Para maquinaria use HORAS.</li><li>Para un mantenimiento correctivo no se exige frecuencia ni alerta.</li><li>Si el ítem aplica a un solo tipo de vehículo, complete TIPO_VEHICULO. Si aplica a todos, déjelo vacío.</li></ul><h2>12. PLAN_VEHICULOS</h2>
+<p><strong>Para qué sirve:</strong> Asignar los ítems del plan a cada vehículo y fijar el punto de partida.</p>
+<p><strong>Cuándo llenarla:</strong> Si cargó vehículos y plan. Sin esta hoja, el vehículo no genera alertas de mantenimiento.</p>
+<h3>Columnas</h3>
+<table><thead><tr><th>Columna</th><th>Obligatoria</th><th>Tipo</th><th>Ejemplo</th><th>Regla / observación</th></tr></thead><tbody><tr><td>PLACA</td><td><span class="obligatorio">Sí</span></td><td>Lista</td><td>ABC123</td><td>Debe existir en 09_VEHICULOS.</td></tr><tr><td>CLAVE_PLAN</td><td><span class="obligatorio">Sí</span></td><td>Lista</td><td>ACEITE-15K</td><td>Debe existir en 11_PLAN_ITEMS.</td></tr><tr><td>NOMBRE_PLAN</td><td><span class="opcional">No</span></td><td>Texto</td><td></td><td>Respaldo por nombre exacto si no recuerda la clave.</td></tr><tr><td>TIPO_CONTROL</td><td><span class="opcional">No</span></td><td>Lista</td><td>KM</td><td>KM o DIAS. Si se deja vacío, toma el del ítem.</td></tr><tr><td>FRECUENCIA_VALOR</td><td><span class="opcional">No</span></td><td>Número</td><td>15000</td><td>Si se deja vacío, toma la del ítem.</td></tr><tr><td>ALERTA_VALOR</td><td><span class="opcional">No</span></td><td>Número</td><td>2000</td><td>Si se deja vacío, toma la del ítem.</td></tr><tr><td>ULTIMO_KM</td><td><span class="opcional">No</span></td><td>Número</td><td>85000</td><td>Kilometraje en el que se hizo el último mantenimiento. Si se deja vacío, usa KM_ACTUAL.</td></tr><tr><td>ULTIMA_FECHA</td><td><span class="opcional">No</span></td><td>Fecha</td><td>2026-01-15</td><td>Fecha del último mantenimiento (para control por DIAS). Si se deja vacío, usa hoy.</td></tr><tr><td>ACTIVO</td><td><span class="opcional">No</span></td><td>SI/NO</td><td>SI</td><td>SI para programar.</td></tr></tbody></table>
+<h3>Ejemplo</h3>
+<table><thead><tr><th>Columna</th><th>Valor de ejemplo</th></tr></thead><tbody><tr><td>PLACA</td><td>ABC123</td></tr><tr><td>CLAVE_PLAN</td><td>ACEITE-15K</td></tr><tr><td>TIPO_CONTROL</td><td>KM</td></tr><tr><td>FRECUENCIA_VALOR</td><td>15000</td></tr><tr><td>ALERTA_VALOR</td><td>2000</td></tr><tr><td>ULTIMO_KM</td><td>85000</td></tr><tr><td>ULTIMA_FECHA</td><td>2026-01-15</td></tr><tr><td>ACTIVO</td><td><span class="obligatorio">Sí</span></td></tr></tbody></table>
+<h3>Reglas de la hoja</h3>
+<ul><li>Una fila por placa + ítem de plan.</li><li>Para control por KM: próximo = ULTIMO_KM + FRECUENCIA. Ejemplo: 85.000 + 15.000 = 100.000.</li><li>Para control por DIAS: próximo = ULTIMA_FECHA + FRECUENCIA días.</li><li>ULTIMO_KM no es el kilometraje actual: es el kilometraje de la última vez que se hizo ese mantenimiento.</li><li>Si no conoce el último mantenimiento, use KM_ACTUAL. El próximo quedará a una frecuencia completa.</li><li>Para un ítem correctivo, deje frecuencia y alerta vacías.</li></ul><div class="tip"><strong>Ejemplo de lectura:</strong> si ABC123 tiene KM_ACTUAL = 85.000 y el último cambio de aceite fue a los 85.000, con frecuencia 15.000, el próximo es a los 100.000. Con alerta 2.000, el sistema avisa desde los 98.000 km. Si el último cambio fue a los 80.000, el próximo es a los 95.000.</div><div class="page-break"></div><h1>6. Maquinaria</h1><h2>13. MAQUINARIA</h2>
+<p><strong>Para qué sirve:</strong> Registrar la maquinaria inicial y su horómetro actual.</p>
+<p><strong>Cuándo llenarla:</strong> Si el cliente tiene maquinaria. Si no, deje la hoja vacía.</p>
+<h3>Columnas</h3>
+<table><thead><tr><th>Columna</th><th>Obligatoria</th><th>Tipo</th><th>Ejemplo</th><th>Regla / observación</th></tr></thead><tbody><tr><td>CODIGO</td><td><span class="obligatorio">Sí</span></td><td>Texto</td><td>EXC-01</td><td>Único.</td></tr><tr><td>TIPO_MAQUINARIA</td><td><span class="obligatorio">Sí</span></td><td>Lista</td><td>Excavadora</td><td>Debe existir en 03_TIPOS_MAQUINARIA.</td></tr><tr><td>MARCA</td><td><span class="opcional">No</span></td><td>Texto</td><td>CAT</td><td>Marca.</td></tr><tr><td>MODELO</td><td><span class="opcional">No</span></td><td>Texto</td><td>320</td><td>Modelo.</td></tr><tr><td>LINEA</td><td><span class="opcional">No</span></td><td>Texto</td><td>2021</td><td>Línea o año.</td></tr><tr><td>HOROMETRO_ACTUAL</td><td><span class="obligatorio">Sí</span></td><td>Número</td><td>4500</td><td>Horas actuales. Entero mayor o igual a 0.</td></tr><tr><td>OPERADOR</td><td><span class="opcional">No</span></td><td>Texto</td><td>Pedro Gómez</td><td>Nombre del operador, si aplica.</td></tr><tr><td>GPS_ID</td><td><span class="opcional">No</span></td><td>Texto</td><td>GPS-M01</td><td>Identificador del GPS.</td></tr><tr><td>ESTADO</td><td><span class="opcional">No</span></td><td>Lista</td><td>OPERATIVA</td><td>OPERATIVA, TALLER o INACTIVA.</td></tr><tr><td>ACTIVO</td><td><span class="opcional">No</span></td><td>SI/NO</td><td>SI</td><td>SI para operar.</td></tr><tr><td>NOTAS</td><td><span class="opcional">No</span></td><td>Texto</td><td></td><td>Observaciones.</td></tr><tr><td>FOTO_URL</td><td><span class="opcional">No</span></td><td>URL</td><td></td><td>Ruta o enlace de la foto.</td></tr><tr><td>TARJETA_REGISTRO</td><td><span class="opcional">No</span></td><td>URL</td><td></td><td>Ruta o enlace del archivo.</td></tr><tr><td>FICHA_TECNICA</td><td><span class="opcional">No</span></td><td>URL</td><td></td><td>Ruta o enlace del archivo.</td></tr></tbody></table>
+<h3>Ejemplo</h3>
+<table><thead><tr><th>Columna</th><th>Valor de ejemplo</th></tr></thead><tbody><tr><td>CODIGO</td><td>EXC-01</td></tr><tr><td>TIPO_MAQUINARIA</td><td>Excavadora</td></tr><tr><td>MARCA</td><td>CAT</td></tr><tr><td>MODELO</td><td>320</td></tr><tr><td>HOROMETRO_ACTUAL</td><td>4500</td></tr><tr><td>ESTADO</td><td>OPERATIVA</td></tr><tr><td>ACTIVO</td><td><span class="obligatorio">Sí</span></td></tr></tbody></table>
+<h3>Reglas de la hoja</h3>
+<ul><li>Una fila por código. No repita códigos.</li><li>HOROMETRO_ACTUAL es la base para el plan de maquinaria.</li></ul><h2>14. DOCUMENTOS_MAQUINARIA</h2>
+<p><strong>Para qué sirve:</strong> Cargar los documentos de cada máquina.</p>
+<p><strong>Cuándo llenarla:</strong> Si cargó maquinaria.</p>
+<h3>Columnas</h3>
+<table><thead><tr><th>Columna</th><th>Obligatoria</th><th>Tipo</th><th>Ejemplo</th><th>Regla / observación</th></tr></thead><tbody><tr><td>CODIGO_MAQUINARIA</td><td><span class="obligatorio">Sí</span></td><td>Lista</td><td>EXC-01</td><td>Debe existir en 13_MAQUINARIA.</td></tr><tr><td>TIPO_DOCUMENTO</td><td><span class="obligatorio">Sí</span></td><td>Lista</td><td>SOAT</td><td>Debe existir en 06_DOCS_VEHICULO_TIPO.</td></tr><tr><td>NUMERO</td><td><span class="opcional">No</span></td><td>Texto</td><td>MAQ-123</td><td>Número del documento.</td></tr><tr><td>FECHA_EXPEDICION</td><td><span class="opcional">No</span></td><td>Fecha</td><td>2025-06-30</td><td>Fecha de expedición.</td></tr><tr><td>FECHA_VENCIMIENTO</td><td><span class="obligatorio">Sí</span></td><td>Fecha</td><td>2026-06-30</td><td>Genera alertas 15 días antes.</td></tr><tr><td>ARCHIVO_URL</td><td><span class="opcional">No</span></td><td>URL</td><td></td><td>Ruta o enlace del soporte.</td></tr></tbody></table>
+<h3>Ejemplo</h3>
+<table><thead><tr><th>Columna</th><th>Valor de ejemplo</th></tr></thead><tbody><tr><td>CODIGO_MAQUINARIA</td><td>EXC-01</td></tr><tr><td>TIPO_DOCUMENTO</td><td>SOAT</td></tr><tr><td>NUMERO</td><td>MAQ-123</td></tr><tr><td>FECHA_EXPEDICION</td><td>2025-06-30</td></tr><tr><td>FECHA_VENCIMIENTO</td><td>2026-06-30</td></tr></tbody></table>
+<h3>Reglas de la hoja</h3>
+<ul><li>Una fila por código + tipo de documento.</li><li>Si el documento ya está vencido, se carga igual; el motor de alertas lo marca.</li></ul><h2>15. PLAN_MAQUINARIA</h2>
+<p><strong>Para qué sirve:</strong> Asignar los ítems del plan a cada máquina y fijar el punto de partida.</p>
+<p><strong>Cuándo llenarla:</strong> Si cargó maquinaria y plan. Sin esta hoja, la máquina no genera alertas de mantenimiento.</p>
+<h3>Columnas</h3>
+<table><thead><tr><th>Columna</th><th>Obligatoria</th><th>Tipo</th><th>Ejemplo</th><th>Regla / observación</th></tr></thead><tbody><tr><td>CODIGO_MAQUINARIA</td><td><span class="obligatorio">Sí</span></td><td>Lista</td><td>EXC-01</td><td>Debe existir en 13_MAQUINARIA.</td></tr><tr><td>CLAVE_PLAN</td><td><span class="obligatorio">Sí</span></td><td>Lista</td><td>MAQ-ACEITE-250</td><td>Debe existir en 11_PLAN_ITEMS con TIPO_ACTIVO = MAQUINARIA.</td></tr><tr><td>NOMBRE_PLAN</td><td><span class="opcional">No</span></td><td>Texto</td><td></td><td>Respaldo por nombre exacto.</td></tr><tr><td>FRECUENCIA_HORAS</td><td><span class="opcional">No</span></td><td>Número</td><td>250</td><td>Cada cuántas horas. Si se deja vacío, toma la del ítem.</td></tr><tr><td>ALERTA_HORAS</td><td><span class="opcional">No</span></td><td>Número</td><td>50</td><td>Horas de aviso previo. Si se deja vacío, usa la del ítem o 20.</td></tr><tr><td>HORAS_BASE</td><td><span class="opcional">No</span></td><td>Número</td><td>4500</td><td>Horómetro base. Si se deja vacío, usa HOROMETRO_ACTUAL.</td></tr><tr><td>ULTIMA_HORAS</td><td><span class="opcional">No</span></td><td>Número</td><td>0</td><td>Horas del último mantenimiento. Si se deja vacío, usa 0.</td></tr><tr><td>ULTIMA_FECHA</td><td><span class="opcional">No</span></td><td>Fecha</td><td>2026-01-15</td><td>Fecha del último mantenimiento.</td></tr><tr><td>ACTIVO</td><td><span class="opcional">No</span></td><td>SI/NO</td><td>SI</td><td>SI para programar.</td></tr></tbody></table>
+<h3>Ejemplo</h3>
+<table><thead><tr><th>Columna</th><th>Valor de ejemplo</th></tr></thead><tbody><tr><td>CODIGO_MAQUINARIA</td><td>EXC-01</td></tr><tr><td>CLAVE_PLAN</td><td>MAQ-ACEITE-250</td></tr><tr><td>FRECUENCIA_HORAS</td><td>250</td></tr><tr><td>ALERTA_HORAS</td><td>50</td></tr><tr><td>HORAS_BASE</td><td>4500</td></tr><tr><td>ULTIMA_HORAS</td><td>0</td></tr><tr><td>ULTIMA_FECHA</td><td>2026-01-15</td></tr><tr><td>ACTIVO</td><td><span class="obligatorio">Sí</span></td></tr></tbody></table>
+<h3>Reglas de la hoja</h3>
+<ul><li>Una fila por código + ítem de plan.</li><li>Próximo = (ULTIMA_HORAS si es mayor que 0; si no, HORAS_BASE) + FRECUENCIA_HORAS.</li><li>Ejemplo: horómetro 4.500, HORAS_BASE 4.500, frecuencia 250 -> próximo 4.750. Con alerta 50, avisa desde 4.700.</li><li>Para un ítem correctivo, deje frecuencia y alerta vacías.</li></ul><div class="page-break"></div><h1>7. Asociaciones y asignaciones</h1><h2>16. ASOCIACIONES</h2>
+<p><strong>Para qué sirve:</strong> Asociar un vehículo automotor (cabezote) con un remolque, cama o tanque.</p>
+<p><strong>Cuándo llenarla:</strong> Si el cliente opera con remolques. Permite que el kilometraje del cabezote avance el plan del no automotor.</p>
+<h3>Columnas</h3>
+<table><thead><tr><th>Columna</th><th>Obligatoria</th><th>Tipo</th><th>Ejemplo</th><th>Regla / observación</th></tr></thead><tbody><tr><td>CABEZOTE</td><td><span class="obligatorio">Sí</span></td><td>Lista</td><td>ABC123</td><td>Placa del vehículo automotor. Debe existir en 09_VEHICULOS.</td></tr><tr><td>NO_AUTOMOTOR</td><td><span class="obligatorio">Sí</span></td><td>Lista</td><td>REM456</td><td>Placa del remolque, cama o tanque. Debe tener ES_AUTOMOTOR = NO.</td></tr><tr><td>FECHA_INICIO</td><td><span class="opcional">No</span></td><td>Fecha</td><td>2026-01-01</td><td>Fecha de inicio de la asociación.</td></tr><tr><td>FECHA_FIN</td><td><span class="opcional">No</span></td><td>Fecha</td><td></td><td>Fecha de fin. Dejar vacío si está activa.</td></tr><tr><td>USUARIO</td><td><span class="opcional">No</span></td><td>Lista</td><td>jperez</td><td>Usuario que registra la asociación.</td></tr><tr><td>LUGAR</td><td><span class="opcional">No</span></td><td>Texto</td><td>Patio principal</td><td>Lugar.</td></tr><tr><td>OBSERVACIONES</td><td><span class="opcional">No</span></td><td>Texto</td><td></td><td>Observaciones.</td></tr><tr><td>KM_CABEZOTE_INICIAL</td><td><span class="opcional">No</span></td><td>Número</td><td>85000</td><td>Kilometraje del cabezote al asociar.</td></tr><tr><td>ULTIMA_LECTURA_CABEZOTE</td><td><span class="opcional">No</span></td><td>Número</td><td>85000</td><td>Última lectura conocida del cabezote.</td></tr><tr><td>KM_NO_AUTOMOTOR_INICIAL</td><td><span class="opcional">No</span></td><td>Número</td><td>120000</td><td>Kilometraje inicial del no automotor.</td></tr><tr><td>ACTIVO</td><td><span class="opcional">No</span></td><td>SI/NO</td><td>SI</td><td>SI para que acumule kilometraje.</td></tr></tbody></table>
+<h3>Ejemplo</h3>
+<table><thead><tr><th>Columna</th><th>Valor de ejemplo</th></tr></thead><tbody><tr><td>CABEZOTE</td><td>ABC123</td></tr><tr><td>NO_AUTOMOTOR</td><td>REM456</td></tr><tr><td>FECHA_INICIO</td><td>2026-01-01</td></tr><tr><td>KM_CABEZOTE_INICIAL</td><td>85000</td></tr><tr><td>ULTIMA_LECTURA_CABEZOTE</td><td>85000</td></tr><tr><td>KM_NO_AUTOMOTOR_INICIAL</td><td>120000</td></tr><tr><td>ACTIVO</td><td><span class="obligatorio">Sí</span></td></tr></tbody></table>
+<h3>Reglas de la hoja</h3>
+<ul><li>Solo puede haber una asociación activa por cabezote. Si carga otra, la anterior se desactiva.</li><li>El cabezote debe ser automotor y el no automotor debe ser no automotor.</li><li>Use ACTIVO = NO para asociaciones históricas.</li></ul><h2>17. ASIGNACIONES</h2>
+<p><strong>Para qué sirve:</strong> Asignar un operador a un vehículo o a una máquina.</p>
+<p><strong>Cuándo llenarla:</strong> Si desea cargar asignaciones iniciales. También se puede hacer después desde la aplicación.</p>
+<h3>Columnas</h3>
+<table><thead><tr><th>Columna</th><th>Obligatoria</th><th>Tipo</th><th>Ejemplo</th><th>Regla / observación</th></tr></thead><tbody><tr><td>USUARIO</td><td><span class="obligatorio">Sí</span></td><td>Lista</td><td>cruiz</td><td>Debe existir en 08_USUARIOS.</td></tr><tr><td>PLACA</td><td><span class="opcional">No</span></td><td>Lista</td><td>ABC123</td><td>Use PLACA o CODIGO_MAQUINARIA, no ambos.</td></tr><tr><td>CODIGO_MAQUINARIA</td><td><span class="opcional">No</span></td><td>Lista</td><td></td><td>Use PLACA o CODIGO_MAQUINARIA, no ambos.</td></tr><tr><td>FECHA_ASIGNACION</td><td><span class="opcional">No</span></td><td>Fecha</td><td>2026-01-01</td><td>Fecha de asignación.</td></tr><tr><td>OBSERVACIONES</td><td><span class="opcional">No</span></td><td>Texto</td><td></td><td>Observaciones.</td></tr><tr><td>ACTIVO</td><td><span class="opcional">No</span></td><td>SI/NO</td><td>SI</td><td>SI para la asignación vigente.</td></tr></tbody></table>
+<h3>Ejemplo</h3>
+<table><thead><tr><th>Columna</th><th>Valor de ejemplo</th></tr></thead><tbody><tr><td>USUARIO</td><td>cruiz</td></tr><tr><td>PLACA</td><td>ABC123</td></tr><tr><td>CODIGO_MAQUINARIA</td><td></td></tr><tr><td>FECHA_ASIGNACION</td><td>2026-01-01</td></tr><tr><td>ACTIVO</td><td><span class="obligatorio">Sí</span></td></tr></tbody></table>
+<h3>Reglas de la hoja</h3>
+<ul><li>Exactamente uno de PLACA o CODIGO_MAQUINARIA.</li><li>Un operador (rol operador) solo puede tener un activo activo.</li><li>Un activo solo puede tener un operador activo.</li><li>Si hay conflicto, el importador desactiva la asignación anterior.</li></ul><h2>18. DOCUMENTOS_USUARIO</h2>
+<p><strong>Para qué sirve:</strong> Cargar licencia, examen médico, curso y otros documentos de los operadores.</p>
+<p><strong>Cuándo llenarla:</strong> Si cargó operadores. Genera alertas de vencimiento.</p>
+<h3>Columnas</h3>
+<table><thead><tr><th>Columna</th><th>Obligatoria</th><th>Tipo</th><th>Ejemplo</th><th>Regla / observación</th></tr></thead><tbody><tr><td>USUARIO</td><td><span class="obligatorio">Sí</span></td><td>Lista</td><td>cruiz</td><td>Debe existir en 08_USUARIOS.</td></tr><tr><td>TIPO_DOCUMENTO</td><td><span class="obligatorio">Sí</span></td><td>Lista</td><td>LICENCIA_CONDUCCION</td><td>Debe existir en 07_DOCS_USUARIO_TIPO.</td></tr><tr><td>FECHA_VENCIMIENTO</td><td><span class="obligatorio">Sí</span></td><td>Fecha</td><td>2027-05-30</td><td>Genera alertas 15 días antes.</td></tr><tr><td>ARCHIVO_URL</td><td><span class="opcional">No</span></td><td>URL</td><td></td><td>Ruta o enlace del soporte.</td></tr><tr><td>ACTIVO</td><td><span class="opcional">No</span></td><td>SI/NO</td><td>SI</td><td>SI para vigente.</td></tr></tbody></table>
+<h3>Ejemplo</h3>
+<table><thead><tr><th>Columna</th><th>Valor de ejemplo</th></tr></thead><tbody><tr><td>USUARIO</td><td>cruiz</td></tr><tr><td>TIPO_DOCUMENTO</td><td>LICENCIA_CONDUCCION</td></tr><tr><td>FECHA_VENCIMIENTO</td><td>2027-05-30</td></tr><tr><td>ACTIVO</td><td><span class="obligatorio">Sí</span></td></tr></tbody></table>
+<h3>Reglas de la hoja</h3>
+<ul><li>Una fila por usuario + tipo de documento.</li><li>Para operadores cargue al menos licencia y examen médico.</li><li>Si el documento ya está vencido, se carga igual; el motor de alertas lo marca.</li></ul><h2>19. CAMPOS_ESPECIALES</h2>
+<p><strong>Para qué sirve:</strong> Cargar certificados y fechas especiales que dependen del tipo de vehículo.</p>
+<p><strong>Cuándo llenarla:</strong> Si el tipo de vehículo tiene campos especiales (carrotanque, volqueta, tractomula, remolque, etc.).</p>
+<h3>Columnas</h3>
+<table><thead><tr><th>Columna</th><th>Obligatoria</th><th>Tipo</th><th>Ejemplo</th><th>Regla / observación</th></tr></thead><tbody><tr><td>PLACA</td><td><span class="obligatorio">Sí</span></td><td>Lista</td><td>ABC123</td><td>Debe existir en 09_VEHICULOS.</td></tr><tr><td>CAMPO</td><td><span class="obligatorio">Sí</span></td><td>Texto</td><td>certificado_volco</td><td>Nombre exacto. Consulte 97_CAMPOS_DISPONIBLES.</td></tr><tr><td>VALOR</td><td><span class="obligatorio">Sí</span></td><td>Fecha/Número/Texto</td><td>2026-08-15</td><td>Para fechas use AAAA-MM-DD; para números, solo el número.</td></tr></tbody></table>
+<h3>Ejemplo</h3>
+<table><thead><tr><th>Columna</th><th>Valor de ejemplo</th></tr></thead><tbody><tr><td>PLACA</td><td>ABC123</td></tr><tr><td>CAMPO</td><td>certificado_volco</td></tr><tr><td>VALOR</td><td>2026-08-15</td></tr></tbody></table>
+<h3>Reglas de la hoja</h3>
+<ul><li>El campo debe existir para el tipo de vehículo. Si no existe, el importador muestra los campos disponibles.</li><li>Los campos de tipo fecha generan alertas 15 días antes.</li><li>No repita la misma placa + campo.</li></ul><div class="page-break"></div><h1>8. Hojas de referencia (no se importan)</h1><table><thead><tr><th>Hoja</th><th>Para qué sirve</th><th>Cómo usarla</th></tr></thead><tbody><tr><td>96_PLAN_SUGERIDO</td><td>Ejemplos de ítems de mantenimiento para camión y maquinaria.</td><td>Copie solo los que apliquen y ajuste frecuencias con su jefe de taller.</td></tr><tr><td>97_CAMPOS_DISPONIBLES</td><td>Nombres exactos de los campos especiales por tipo de vehículo.</td><td>Consulte esta hoja antes de llenar 19_CAMPOS_ESPECIALES.</td></tr><tr><td>98_LISTAS</td><td>Valores permitidos en las listas desplegables.</td><td>Referencia. No es necesario modificarla.</td></tr><tr><td>99_EJEMPLOS</td><td>Ejemplos completos de cómo llenar cada hoja.</td><td>Use la estructura como guía; no copie los datos.</td></tr></tbody></table><div class="aviso">Si el cliente tiene un tipo de vehículo o maquinaria nuevo, cree su plantilla de inspección preoperacional en la aplicación. La plantilla solo trae las plantillas base.</div><div class="page-break"></div><h1>9. Ejemplo completo</h1><p>Caso: Transportes El Progreso tiene una volqueta ABC123, un remolque REM456, una excavadora EXC-01, un administrador y un operador. A continuación se muestran las filas mínimas por hoja.</p><h3>08_USUARIOS</h3><p><strong>Usuario 1 (administrador):</strong></p><table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td>NOMBRE_COMPLETO</td><td>Juan Pérez</td></tr><tr><td>USUARIO</td><td>jperez</td></tr><tr><td>EMAIL</td><td>jperez@elprogreso.com</td></tr><tr><td>ROL</td><td>admin</td></tr><tr><td>TIPO_OPERADOR</td><td></td></tr><tr><td>TELEFONO</td><td>3001234567</td></tr><tr><td>PASSWORD</td><td>Cambiar123</td></tr><tr><td>ACTIVO</td><td><span class="obligatorio">Sí</span></td></tr></tbody></table><p><strong>Usuario 2 (operador):</strong></p><table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td>NOMBRE_COMPLETO</td><td>Carlos Ruiz</td></tr><tr><td>USUARIO</td><td>cruiz</td></tr><tr><td>EMAIL</td><td>cruiz@elprogreso.com</td></tr><tr><td>ROL</td><td>operador</td></tr><tr><td>TIPO_OPERADOR</td><td>OPERADOR DE VOLQUETA</td></tr><tr><td>TELEFONO</td><td>3007654321</td></tr><tr><td>PASSWORD</td><td>Operador123</td></tr><tr><td>ACTIVO</td><td><span class="obligatorio">Sí</span></td></tr></tbody></table><h3>09_VEHICULOS</h3><p><strong>Vehículo 1 (volqueta):</strong></p><table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td>PLACA</td><td>ABC123</td></tr><tr><td>TIPO_VEHICULO</td><td>Volqueta</td></tr><tr><td>MARCA</td><td>Chevrolet</td></tr><tr><td>LINEA</td><td>NPR</td></tr><tr><td>MODELO</td><td>2020</td></tr><tr><td>COLOR</td><td>Blanco</td></tr><tr><td>KM_ACTUAL</td><td>85000</td></tr><tr><td>GPS_ID</td><td>GPS-001</td></tr><tr><td>TIENE_GPS</td><td><span class="obligatorio">Sí</span></td></tr><tr><td>ESTADO</td><td>OPERATIVO</td></tr><tr><td>ACTIVO</td><td><span class="obligatorio">Sí</span></td></tr></tbody></table><p><strong>Vehículo 2 (remolque):</strong></p><table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td>PLACA</td><td>REM456</td></tr><tr><td>TIPO_VEHICULO</td><td>Remolque</td></tr><tr><td>MARCA</td><td>Fabricante</td></tr><tr><td>LINEA</td><td>Cama alta</td></tr><tr><td>MODELO</td><td>2019</td></tr><tr><td>KM_ACTUAL</td><td>120000</td></tr><tr><td>TIENE_GPS</td><td><span class="opcional">No</span></td></tr><tr><td>ESTADO</td><td>OPERATIVO</td></tr><tr><td>ACTIVO</td><td><span class="obligatorio">Sí</span></td></tr></tbody></table><h3>10_DOCUMENTOS_VEHICULO</h3><p><strong>Documento 1:</strong></p><table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td>PLACA</td><td>ABC123</td></tr><tr><td>TIPO_DOCUMENTO</td><td>SOAT</td></tr><tr><td>NUMERO</td><td>POL-123</td></tr><tr><td>FECHA_EXPEDICION</td><td>2025-01-01</td></tr><tr><td>FECHA_VENCIMIENTO</td><td>2026-12-31</td></tr></tbody></table><p><strong>Documento 2:</strong></p><table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td>PLACA</td><td>ABC123</td></tr><tr><td>TIPO_DOCUMENTO</td><td>TECNOMECANICA</td></tr><tr><td>NUMERO</td><td>TEC-123</td></tr><tr><td>FECHA_EXPEDICION</td><td>2025-02-01</td></tr><tr><td>FECHA_VENCIMIENTO</td><td>2026-11-30</td></tr></tbody></table><h3>11_PLAN_ITEMS</h3><p><strong>Ítem 1 (vehículo):</strong></p><table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td>CLAVE</td><td>ACEITE-15K</td></tr><tr><td>NOMBRE</td><td>Cambio de aceite de motor y filtro</td></tr><tr><td>SISTEMA</td><td>SISTEMA DE LUBRICACION</td></tr><tr><td>TIPO_ACTIVO</td><td>VEHICULO</td></tr><tr><td>TIPO_VEHICULO</td><td></td></tr><tr><td>TIPO_MANTENIMIENTO</td><td>PREVENTIVO</td></tr><tr><td>TIPO_CONTROL</td><td>KM</td></tr><tr><td>FRECUENCIA_VALOR</td><td>15000</td></tr><tr><td>ALERTA_VALOR</td><td>2000</td></tr><tr><td>OBLIGATORIO</td><td><span class="obligatorio">Sí</span></td></tr><tr><td>ACTIVO</td><td><span class="obligatorio">Sí</span></td></tr></tbody></table><p><strong>Ítem 2 (maquinaria):</strong></p><table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td>CLAVE</td><td>MAQ-ACEITE-250</td></tr><tr><td>NOMBRE</td><td>Cambio de aceite de maquinaria</td></tr><tr><td>SISTEMA</td><td>SISTEMA DE LUBRICACION</td></tr><tr><td>TIPO_ACTIVO</td><td>MAQUINARIA</td></tr><tr><td>TIPO_MAQUINARIA</td><td>Excavadora</td></tr><tr><td>TIPO_MANTENIMIENTO</td><td>PREVENTIVO</td></tr><tr><td>TIPO_CONTROL</td><td>HORAS</td></tr><tr><td>FRECUENCIA_VALOR</td><td>250</td></tr><tr><td>ALERTA_VALOR</td><td>50</td></tr><tr><td>OBLIGATORIO</td><td><span class="obligatorio">Sí</span></td></tr><tr><td>ACTIVO</td><td><span class="obligatorio">Sí</span></td></tr></tbody></table><h3>12_PLAN_VEHICULOS</h3><table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td>PLACA</td><td>ABC123</td></tr><tr><td>CLAVE_PLAN</td><td>ACEITE-15K</td></tr><tr><td>TIPO_CONTROL</td><td>KM</td></tr><tr><td>FRECUENCIA_VALOR</td><td>15000</td></tr><tr><td>ALERTA_VALOR</td><td>2000</td></tr><tr><td>ULTIMO_KM</td><td>85000</td></tr><tr><td>ULTIMA_FECHA</td><td>2026-01-15</td></tr><tr><td>ACTIVO</td><td><span class="obligatorio">Sí</span></td></tr></tbody></table><h3>13_MAQUINARIA</h3><table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td>CODIGO</td><td>EXC-01</td></tr><tr><td>TIPO_MAQUINARIA</td><td>Excavadora</td></tr><tr><td>MARCA</td><td>CAT</td></tr><tr><td>MODELO</td><td>320</td></tr><tr><td>LINEA</td><td>2021</td></tr><tr><td>HOROMETRO_ACTUAL</td><td>4500</td></tr><tr><td>ESTADO</td><td>OPERATIVA</td></tr><tr><td>ACTIVO</td><td><span class="obligatorio">Sí</span></td></tr></tbody></table><h3>14_DOCUMENTOS_MAQUINARIA</h3><table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td>CODIGO_MAQUINARIA</td><td>EXC-01</td></tr><tr><td>TIPO_DOCUMENTO</td><td>SOAT</td></tr><tr><td>NUMERO</td><td>MAQ-123</td></tr><tr><td>FECHA_EXPEDICION</td><td>2025-06-30</td></tr><tr><td>FECHA_VENCIMIENTO</td><td>2026-06-30</td></tr></tbody></table><h3>15_PLAN_MAQUINARIA</h3><table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td>CODIGO_MAQUINARIA</td><td>EXC-01</td></tr><tr><td>CLAVE_PLAN</td><td>MAQ-ACEITE-250</td></tr><tr><td>FRECUENCIA_HORAS</td><td>250</td></tr><tr><td>ALERTA_HORAS</td><td>50</td></tr><tr><td>HORAS_BASE</td><td>4500</td></tr><tr><td>ULTIMA_HORAS</td><td>0</td></tr><tr><td>ULTIMA_FECHA</td><td>2026-01-15</td></tr><tr><td>ACTIVO</td><td><span class="obligatorio">Sí</span></td></tr></tbody></table><h3>16_ASOCIACIONES</h3><table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td>CABEZOTE</td><td>ABC123</td></tr><tr><td>NO_AUTOMOTOR</td><td>REM456</td></tr><tr><td>FECHA_INICIO</td><td>2026-01-01</td></tr><tr><td>KM_CABEZOTE_INICIAL</td><td>85000</td></tr><tr><td>ULTIMA_LECTURA_CABEZOTE</td><td>85000</td></tr><tr><td>KM_NO_AUTOMOTOR_INICIAL</td><td>120000</td></tr><tr><td>ACTIVO</td><td><span class="obligatorio">Sí</span></td></tr></tbody></table><h3>17_ASIGNACIONES</h3><table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td>USUARIO</td><td>cruiz</td></tr><tr><td>PLACA</td><td>ABC123</td></tr><tr><td>CODIGO_MAQUINARIA</td><td></td></tr><tr><td>FECHA_ASIGNACION</td><td>2026-01-01</td></tr><tr><td>ACTIVO</td><td><span class="obligatorio">Sí</span></td></tr></tbody></table><h3>18_DOCUMENTOS_USUARIO</h3><table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td>USUARIO</td><td>cruiz</td></tr><tr><td>TIPO_DOCUMENTO</td><td>LICENCIA_CONDUCCION</td></tr><tr><td>FECHA_VENCIMIENTO</td><td>2027-05-30</td></tr><tr><td>ACTIVO</td><td><span class="obligatorio">Sí</span></td></tr></tbody></table><h3>19_CAMPOS_ESPECIALES</h3><table><thead><tr><th>Campo</th><th>Valor</th></tr></thead><tbody><tr><td>PLACA</td><td>ABC123</td></tr><tr><td>CAMPO</td><td>certificado_volco</td></tr><tr><td>VALOR</td><td>2026-08-15</td></tr></tbody></table><div class="tip">Con este ejemplo, el sistema programa el cambio de aceite de ABC123 a los 100.000 km y avisa desde los 98.000 km. La excavadora lo programa a las 4.750 horas y avisa desde las 4.700 horas.</div><div class="page-break"></div><h1>10. Checklist antes de cargar</h1><ul><li>La empresa/consorcio ya está configurada en el despliegue. No se carga en este Excel.</li><li>Hay al menos un usuario admin en el archivo o en la base.</li><li>Cada vehículo tiene placa, tipo y kilometraje actual.</li><li>Cada vehículo automotor tiene SOAT y TECNOMECANICA con vencimiento.</li><li>Cada vehículo tiene al menos un ítem de plan asignado.</li><li>Si hay maquinaria: tipo, horómetro y al menos un ítem de plan.</li><li>Los operadores tienen licencia y examen médico.</li><li>No hay placas, usuarios, códigos ni claves repetidas.</li><li>Los tipos de vehículo y maquinaria existen en los catálogos.</li><li>Los documentos y sistemas usados existen en los catálogos.</li><li>Las fechas están en formato AAAA-MM-DD.</li><li>El archivo está guardado como .xlsx.</li></ul><div class="tip">El tablero 01_RESUMEN es orientativo. Un PENDIENTE solo indica que la hoja está vacía; no bloquea la carga. La validación real la hace el importador.</div><h1>11. Cómo validar y cargar</h1><h3>Desde la aplicación</h3><ol><li>Entre como administrador.</li><li>Vaya a <strong>Configuración → Parametrizar sistema (Excel)</strong>.</li><li>Descargue la plantilla y el instructivo.</li><li>Seleccione el archivo y use <strong>Validar sin guardar</strong>.</li><li>Corrija los errores que aparezcan.</li><li>Use <strong>Cargar parametrización</strong>.</li></ol><h3>Desde el servidor</h3><p><span class='codigo'>cd INTELLIFEET_backend</span></p><p><span class='codigo'>python importar_parametrizacion.py "ruta\Plantilla_Parametrizacion_IntelliFleet.xlsx" --validar</span></p><p><span class='codigo'>python importar_parametrizacion.py "ruta\Plantilla_Parametrizacion_IntelliFleet.xlsx"</span></p><h3>Qué hace el importador</h3><ul><li>Valida todas las hojas antes de escribir.</li><li>Si hay un error, no guarda nada y devuelve hoja, fila, columna y mensaje.</li><li>Si todo está bien, crea o actualiza los registros.</li><li>Es idempotente: puede corregir y volver a cargar sin duplicar.</li><li>No crea ni modifica la empresa/consorcio.</li><li>Solo un administrador puede ejecutarlo.</li></ul><div class="page-break"></div><h1>12. Problemas frecuentes</h1><table><thead><tr><th>Mensaje o situación</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>Tipo de vehículo inexistente</td><td>La placa usa un tipo que no está en 02_TIPOS_VEHICULO.</td><td>Agregue el tipo o corrija el nombre.</td></tr><tr><td>Sistema inexistente</td><td>El ítem de plan usa un sistema que no está en 04_SISTEMAS.</td><td>Agregue el sistema o corrija el nombre.</td></tr><tr><td>Tipo de operador inexistente</td><td>El usuario operador usa un tipo que no está en 05_TIPOS_OPERADOR.</td><td>Agregue el tipo o corrija el nombre.</td></tr><tr><td>Documento inexistente</td><td>El documento no está en 06 o 07.</td><td>Agregue el tipo de documento.</td></tr><tr><td>El campo ... no existe para el tipo ...</td><td>El campo especial no corresponde al tipo de vehículo.</td><td>Consulte 97_CAMPOS_DISPONIBLES y use el nombre exacto.</td></tr><tr><td>Debe incluir al menos un usuario con rol admin</td><td>No hay admin en el archivo ni en la base.</td><td>Agregue un admin en 08_USUARIOS.</td></tr><tr><td>La contraseña es obligatoria para un usuario nuevo</td><td>El usuario no existe y PASSWORD está vacío.</td><td>Complete PASSWORD.</td></tr><tr><td>No se encontró el ítem de plan</td><td>CLAVE_PLAN no existe en 11_PLAN_ITEMS.</td><td>Corrija la clave o use NOMBRE_PLAN.</td></tr><tr><td>Placa repetida</td><td>Hay dos filas con la misma placa.</td><td>Deje una sola fila por placa.</td></tr><tr><td>El cabezote tiene más de una asociación activa</td><td>Hay dos filas activas para el mismo cabezote.</td><td>Deje una activa y marque las demás ACTIVO = NO.</td></tr><tr><td>El ítem no aplica al tipo de vehículo</td><td>El ítem tiene TIPO_VEHICULO de otro tipo.</td><td>Corrija el filtro del ítem o use otro ítem.</td></tr><tr><td>La frecuencia debe ser mayor a 0</td><td>El mantenimiento es programado y no tiene frecuencia.</td><td>Complete FRECUENCIA_VALOR.</td></tr><tr><td>El control debe ser HORAS para maquinaria</td><td>El ítem de maquinaria usa KM o DIAS.</td><td>Cambie TIPO_CONTROL a HORAS.</td></tr><tr><td>El resumen dice PENDIENTE</td><td>La hoja está vacía.</td><td>No es un error. Complete la hoja solo si aplica.</td></tr><tr><td>No se guardó nada</td><td>La validación encontró errores.</td><td>Corrija los errores y vuelva a validar.</td></tr></tbody></table><h1>13. Glosario</h1><table><thead><tr><th>Término</th><th>Significado</th></tr></thead><tbody><tr><td>Activo</td><td>Vehículo o máquina que se controla en el sistema.</td></tr><tr><td>Plan item</td><td>Mantenimiento del catálogo (por ejemplo, cambio de aceite).</td></tr><tr><td>Frecuencia</td><td>Cada cuántos km, días u horas se repite el mantenimiento.</td></tr><tr><td>Alerta</td><td>Cuánto antes del vencimiento se genera el aviso.</td></tr><tr><td>Último km</td><td>Kilometraje en el que se hizo el último mantenimiento de ese ítem.</td></tr><tr><td>Horómetro</td><td>Contador de horas de la maquinaria.</td></tr><tr><td>HORAS_BASE</td><td>Horómetro desde el cual se cuenta la frecuencia.</td></tr><tr><td>Última horas</td><td>Horómetro del último mantenimiento.</td></tr><tr><td>Cabezote</td><td>Vehículo automotor que arrastra un remolque o cama.</td></tr><tr><td>No automotor</td><td>Remolque, cama, tanque o similar.</td></tr><tr><td>Preoperacional</td><td>Inspección diaria antes de operar el activo.</td></tr><tr><td>Consorcio</td><td>Empresa/instalación. No se carga en este Excel.</td></tr><tr><td>Idempotente</td><td>Puede repetirse sin duplicar registros.</td></tr></tbody></table><div class='firma'>IntelliFleet · Instructivo de llenado de la plantilla de parametrización · Versión 1.0 · Documento de apoyo para el despliegue.</div>
+</body>
+</html>

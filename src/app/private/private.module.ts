@@ -40,6 +40,7 @@ import { ConsorciosComponent } from './consorcios/consorcios.component';
 import { AsociacionesVehiculosComponent } from './asociaciones-vehiculos/asociaciones-vehiculos.component';
 import { AdminNavComponent } from './admin-nav/admin-nav.component';
 import { SolicitudesDemoComponent } from './solicitudes-demo/solicitudes-demo.component';
+import { ParametrizarSistemaComponent } from './parametrizar-sistema/parametrizar-sistema.component';
 import { PaginationModule } from '../shared/pagination/pagination.module';
 import { ArchivoUrlPipe } from '../shared/pipes/archivo-url.pipe';
 
@@ -76,7 +77,8 @@ import { ArchivoUrlPipe } from '../shared/pipes/archivo-url.pipe';
     ConsorciosComponent,
     AsociacionesVehiculosComponent,
     AdminNavComponent,
-    SolicitudesDemoComponent
+    SolicitudesDemoComponent,
+    ParametrizarSistemaComponent
   ],
   imports: [
     CommonModule,

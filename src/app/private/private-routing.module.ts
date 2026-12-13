@@ -31,6 +31,7 @@ import { TanqueoComponent } from './tanqueo/tanqueo.component';
 import { ConsorciosComponent } from './consorcios/consorcios.component';
 import { AsociacionesVehiculosComponent } from './asociaciones-vehiculos/asociaciones-vehiculos.component';
 import { SolicitudesDemoComponent } from './solicitudes-demo/solicitudes-demo.component';
+import { ParametrizarSistemaComponent } from './parametrizar-sistema/parametrizar-sistema.component';
 
 const routes: Routes = [
   {
@@ -72,7 +73,13 @@ const routes: Routes = [
       {path: 'tanqueo', component: TanqueoComponent},
       {path: 'tanqueo-admin', component: TanqueoComponent},
       {path: 'asociaciones-vehiculos', component: AsociacionesVehiculosComponent},
-      {path: 'consorcios', component: ConsorciosComponent}
+      {path: 'consorcios', component: ConsorciosComponent},
+      {
+        path: 'parametrizacion',
+        component: ParametrizarSistemaComponent,
+        canActivate: [RoleGuard],
+        data: { roles: ['admin', 'administrador'] }
+      }
     ]
   }
 ];
